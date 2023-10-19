@@ -1,11 +1,9 @@
-## OptimLocate.m
+# OptimLocate.m
 
-**Function Signature**
 ```
 function target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S)
 ```
 
-**Description**
 ‘OptimLocate’ is a MATLAB function crafted to identify optimal injection site positions within a predefined boundary while maintaining a specified distance between the sites. Influenced by Lloyd's algorithm, it employs geometric and clustering approaches to ascertain the optimal locations of the injection sites, ensuring they adhere to specified conditions, such as a user-defined distance from other sites and vessels.
 
 **Parameters**
@@ -15,7 +13,7 @@ function target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S)
 - distlimit: Specifies a threshold distance (in mm). Pixels with a vessel distance less than distlimit are excluded from being potential injection sites to ensure a "safety margin" from vessels.
 - F2S: Function object to convert the coordinates on the stitched image to those on 3D surface point clouds.
 
-### Detailed Workflow of Algorithm
+**Detailed Workflow of Algorithm**
 
 1. Area Calculation:
    - The area \ A\  of the injection range is calculated, focusing on Y, Z coordinates and using the `convhull` function.
@@ -40,7 +38,7 @@ $`B=\frac{\sqrt3\times x^2}{2}\ \cdots\`$ (17)
 5. Final Placement:
    - The loop results in the final positioning of the injection sites.
 
-### Additional Notes
+**Additional Notes**
 - The ‘results’ parameter is obtained from ‘CulcVesselDistMat.m’, which might involve computations related to vessel distances and non-vessel surfaces, and it's vital to understand its structure and contents for effective utilization in ‘OptimLocate’.
 - To calculate the area of the responsible areas for each injection site, we used ‘VoronoiLimit’ function (Jakob Sievers, 2022) obtained from MATLAB Central File Exchange.
 
@@ -69,11 +67,11 @@ MATLAB Central File Exchange. Retrieved April 5, 2022.
 function C887 = DeviceInit(connection, comPort, baudRate, ip, port)
 ```
 
-### Description
+**Description**
 
 ‘DeviceInit’ is a MATLAB function designed to initialize and establish a connection to a robotic device, utilizing the PI MATLAB Driver GCS2. This script ensures the availability and proper path setup of the driver, connects to the C887 controller via user-defined or default connection settings, and performs initial configurations and referencing of the device's stage. 
 
-### Detailed Workflow
+**Detailed Workflow**
 
 1. **Parameter Handling**:
    - Accepts user inputs for connection type and settings and assigns default values if parameters are not provided.
@@ -90,7 +88,7 @@ function C887 = DeviceInit(connection, comPort, baudRate, ip, port)
 4. **Configuration and Referencing**:
    - References the stage and waits until the referencing process completes before proceeding.
 
-### Parameters
+**Parameters**
 
 - connection: (Optional) A string specifying the type of connection ('RS232' or 'TCPIP'). Default: 'TCPIP'.
 - comPort: (Optional) An integer defining the COM port for RS232 connection. Default: 1.
@@ -98,24 +96,24 @@ function C887 = DeviceInit(connection, comPort, baudRate, ip, port)
 - ip: (Optional) A string specifying the IP address for TCPIP connection. Default: '192.168.0.100'.
 - port: (Optional) An integer specifying the port for TCPIP connection. Default: 50000.
 
-### Return
+**Return**
 
 - `C887`: An object representing the connected C887 controller, which can be utilized for subsequent operations involving the robotic device.
 
-### Usage
+**Usage**
 
 ```
 C887 = DeviceInit(connection, comPort, baudRate, ip, port);
 ```
 Parameters are optional and if not provided, default values will be utilized.
 
-### Notes
+**Notes**
 
 - Ensure the PI MATLAB Driver GCS2 is installed and correctly pathed in the script.
 - Modifications to this script and "DeviceWrapper.m" may be necessary for different robotic devices or specific use-cases.
 - Ensure that connection parameters, especially IP addresses and ports, are verified and correct for your setup when not using default settings.
 
-### Example Usage
+**Example Usage**
 
 ```
 % Initialize device and establish a TCPIP connection with default settings
@@ -125,20 +123,18 @@ C887 = DeviceInit();
 C887 = DeviceInit('RS232', 2, 9600);
 ```
 
-## DeviceWrapper.m
+# DeviceWrapper.m
 
-### Function Signature
 ```
 device = DeviceWrapper(deviceInstance);
 ```
 
-##### Description
 `DeviceWrapper` is a MATLAB class designed to simplify the interaction with and control of a robotic device, encapsulating the details of the robot device and providing a streamlined interface for users. This abstraction facilitates easy switching between different devices, minimizing code adjustments. The class encapsulates an instance of the robot device (defined in "DeviceInit.m") and exposes various methods for common tasks like moving the device, setting/querying positions, setting limits, and awaiting motion completion.
 
-##### Properties
+**Properties**
 - `device`: An instance of the robotic device to be wrapped and controlled using this class.
 
-##### Methods
+**Methods**
 
 - **Constructor**
   - `DeviceWrapper(deviceInstance)`: Initializes a new instance of `DeviceWrapper` using the provided `deviceInstance`.
@@ -178,24 +174,24 @@ device = DeviceWrapper(deviceInstance);
 - **Wait Method**
   - `WAIT()`: Pause execution until the device has finished moving and is on target, returning the final position of all axes.
 
-##### Usage
+**Usage**
 ```
 device = DeviceWrapper(deviceInstance);
 device.MOV('x y', [2,3]);
 position = device.WAIT();
 ```
 
-##### Notes
+**Notes**
 - The purpose of `DeviceWrapper` is to allow users to interface with robotic devices in a simplified and consistent manner without needing to manage the specific details and commands of the device directly.
 - To use different robotic devices or adapt to specific use-cases, modifications may be necessary.
 - Ensure that the methods and their parameters align with the capabilities and requirements of the robotic device being used.
 - Always utilize `WAIT()` or equivalent synchronization after move commands (`MOV`, `MVR`, etc.) to ensure that subsequent operations are performed after motion completion.
 
-## CameraInit.m
+# CameraInit.m
 
 This script, `CameraInit.m`, facilitates the calibration of cameras by utilizing a robot to methodically move a pipette in a predefined grid pattern while capturing images. This calibration is crucial for accurately mapping the absolute coordinate system to the camera frame, ensuring precise mapping between real-world robot coordinates and image coordinates. The script initializes the robotic device, manages two cameras, captures images while adjusting the robot's position to focus on the pipette tip, and performs camera calibration by correlating robot movements with captured image points.
 
-### Usage
+**Usage**
 
 1. **Device and Camera Setup:**
 	Just execute this section to initialize the robotic device and set up the cameras.
@@ -204,19 +200,19 @@ This script, `CameraInit.m`, facilitates the calibration of cameras by utilizing
 2. **Camera Calibration:**
 	Just execute this section to maneuver the pipette in a grid pattern and perform the camera calibration.
 
-### User Input
+**User Input**
 
 - **Manual Adjustment:**
   - Manually adjust and observe the camera views during initial positioning to ensure the pipette tip is visible and well-focused in the captured images.
   - Ensure that the robotic device moves within safe and permissible limits during calibration to avoid hardware damage or inaccurate calibrations.
 
-### Output
+**Output**
 
 - **Camera Parameters:**
   - Estimated camera parameters, which include the mapping between image points and world points, intrinsic camera parameters, and lens distortion parameters, saved in a MATLAB `.mat` file.
   - Visualization of the reprojection errors and extrinsic parameters of the camera for validation and analysis.
 
-### Detailed Explanation
+**Detailed Explanation**
 
 1. **Device and Camera Setup:**
 	The robotic device is initialized and set to a predefined position using `DeviceInit()` and `DeviceWrapper`. Simultaneously, two cameras are initialized and set to capture images continuously. 
@@ -232,23 +228,23 @@ This script, `CameraInit.m`, facilitates the calibration of cameras by utilizing
 	The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute ‘CameraInit.m’ script to calibrate the internal parameters.
 
 
-## CulcVesselDistMat.m
+# CulcVesselDistMat.m
 
 The `CulcVesselDistMat` function is designed to compute the distance matrices and relevant positional data regarding the proximity of non-vascular areas to the nearest vascular structures within specified regions of a binary mask. Leveraging image processing, computational geometry, and coordinate transformation functionalities, it effectively handles the spatial analysis of vascular and non-vascular regions in the context of an injection area, facilitating strategic planning for injection procedures.
 
-### Usage
+**Usage**
 
 ```
 results = CulcVesselDistMat(mask_p, boundary, F2S)
 ```
 
-### Parameters
+**Parameters**
 
 - `mask_p`: Binary image mask representing the presence (1) or absence (0) of vascular structures in the image.
 - `boundary`: A set of coordinates delineating the boundaries which segregate regions of interest in the image.
 - `F2S`: Function object to convert the coordinates on the stitched image to those on 3D surface point clouds.
 
-### Output
+**Output**
 
 - `results`: A structure array containing the following fields:
     - `distw_l`: Distance matrix representing the proximity of non-vascular pixels to the nearest vascular structure for the left region.
@@ -256,7 +252,7 @@ results = CulcVesselDistMat(mask_p, boundary, F2S)
     - `NonVesselOnSurf_l`: Coordinates of non-vascular pixels in the left region, transformed to surface coordinates.
     - `NonVesselOnSurf_r`: Coordinates of non-vascular pixels in the right region, transformed to surface coordinates.
 
-### Detailed Explanation
+**Detailed Explanation**
 
 1. **Boundary and Region Segregation:**
    - The boundary coordinates segregate the regions of interest into left (`boundary_l`) and right (`boundary_r`) and are utilized in convex hull computations (`k_l`, `k_r`) to define polygonal regions.
@@ -270,7 +266,7 @@ results = CulcVesselDistMat(mask_p, boundary, F2S)
 4. **Nearest Neighbor Distance Computation:**
    - Employ GPU-accelerated nearest-neighbor search (`dsearchn`) to compute the distance (`distw_l`, `distw_r`) from each non-vascular point to the nearest vascular point in the left and right regions, respectively.
 
-### Additional Notes
+**Additional Notes**
 
 - The function employs GPU computation (`gpuArray`, `dsearchn`, `gather`) for efficient nearest-neighbor distance calculations. Ensure suitable GPU resources are available and configured in MATLAB.
 - Ensure that the input parameters (`mask_p`, `boundary`, `x_fig`, `tform_fig_inv`, `F_camera`) are accurately defined and preprocessed as per the application requirements to ensure valid and meaningful output.
