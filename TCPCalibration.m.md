@@ -2,12 +2,12 @@
 
 ## Usage
 1.	Set up for cameras:
--	Execute this section to initiate the camera object and commence capturing.
+-	**Execute this section** to initiate the camera object and commence capturing.
 -	Ensure the pipette tip is sharply in focus in both cameras here.
 2.	Camera calibration:
--	Execute this section to estimate the rotation and translation between the two cameras. This step enables the estimation of 3D positioning derived from the pixel coordinates within the two images.
+-	**Execute this section** to estimate the rotation and translation between the two cameras. This step enables the estimation of 3D positioning derived from the pixel coordinates within the two images.
 3.	TCP calibration:
--	Just execute this section. It computes the pipette tip’s position and compensates for mechanical errors originating from the device.
+-	**Just execute this section**. It computes the pipette tip’s position and compensates for mechanical errors originating from the device.
 
 ## User Input
 
@@ -48,7 +48,7 @@ The challenges of manual alignment and the intricacies of visual inspection have
 
 **Binocular Vision-Based Approach for TCP Calibration**
 
-Zhang et al.[^1] introduced a binocular vision-based approach to tackle the TCP calibration challenge. We have implemented their method in the subsequent sections:
+Zhang et al. introduced a binocular vision-based approach to tackle the TCP calibration challenge. We have implemented their method in the subsequent sections:
 - Estimation of the 3D Coordinate of the Pipette Tip using the Binocular System
 - Camera Calibration
 - Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System
@@ -66,26 +66,26 @@ The position of the pipette tip in frame {C} is transformed into 2D coordinates 
 
 $`w^L \mathbf{P}_{\text{Pipette}}^L = \mathbf{C}^L \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^L & 0 & c_x^L \\ 0 & a_y^L & c_y^L \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{I} | \mathbf{0} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C`$ ... (2)
 
-$`w^R \mathbf{P}_{\text{Pipette}}^R = \mathbf{C}^R \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^R & 0 & c_x^R \\ 0 & a_y^R & c_y^R \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{R} | \mathbf{t} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C`$, ... (3)
+$`w^R \mathbf{P}_{\text{Pipette}}^R = \mathbf{C}^R \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^R & 0 & c_x^R \\ 0 & a_y^R & c_y^R \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{R} | \mathbf{t} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C \dots (3)`$
 
 where 
 
-$a_x = m_x f$ (4)
+$`a_x = m_x f \dots (4)`$
 
-$a_y = m_y f$ (5)
+$`a_y = m_y f \dots (5)`$
 
-Here, $'a_x'$, $'a_y'$ represent the scales in the x and y directions (pixel/mm), $'f'$ represents the focal length of the camera (mm), and $'(c_x, c_y)'$ represent the optical center in the images (pixel). Those parameters are called intrinsic parameters of the camera. R is a $'(3 \times 3)'$ rotation matrix from Camera L to Camera R, and t is a $'(3 \times 1)'$ translation vector from Camera L to Camera R. These rotation and translation are called extrinsic parameters of the camera. w is a scaling coefficient.
+Here, $`a_x`$, $`a_y`$ represent the scales in the x and y directions (pixel/mm), $`f`$ represents the focal length of the camera (mm), and $`(c_x, c_y)`$ represent the optical center in the images (pixel). Those parameters are called intrinsic parameters of the camera. R is a $`(3 \times 3)`$ rotation matrix from Camera L to Camera R, and t is a $`(3 \times 1)`$ translation vector from Camera L to Camera R. These rotation and translation are called extrinsic parameters of the camera. w is a scaling coefficient.
 
 Note that Camera L doesn’t need translation neither rotation to project to the origin of frame {C} since it is the coordinate of Camera L itself, so external parameters are expressed as [I|0], where I is an identity matrix.
 
 ### Camera Calibration
 Camera calibration involves estimating both internal parameters (unique to each camera and generally invariant) and external parameters (estimated every time the pipette is replaced due to potential changes in position and angles to focus on the pipette tip).
 
-- **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the “estimateCameraParameters” function in Matlab's Computer Vision Toolbox.
-The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute ‘CameraInit.m’ script to calibrate the internal parameters.
+- **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the `estimateCameraParameters` function in Matlab's Computer Vision Toolbox.
+The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute `CameraInit.m` script to calibrate the internal parameters.
 
-- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $mathbf{P}_{\text{Pipette}}^{Li}$ and the other from Camera R $mathbf{P}_{\text{Pipette}}^{Ri}$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
-$'mathbf{P}_{\text{Pipette}}^{Li} \cdot E \cdot \mathbf{P}_{\text{Pipette}}^{Ri}^T = 0'$ (i = 0,1,2,...,n) ... (6)
+- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{\text{Pipette}}^{Li}`$ and the other from Camera R $`\mathbf{P}_{\text{Pipette}}^{Ri}`$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
+$`\mathbf{P}_{\text{Pipette}}^{Li} \cdot E \cdot \mathbf{P}_{\text{Pipette}}^{Ri}^T = 0 (i = 0,1,2,\dots,n) \dots (6)`$
 
 Next, the `relativeCameraPose` function calculates the relative rotation and translation from Camera L to Camera R from the essential matrix.
 
