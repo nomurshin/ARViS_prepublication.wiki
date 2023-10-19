@@ -68,22 +68,22 @@ To enhance your understanding of our protocol, we've provided a detailed step-by
 2. Move to 0.2 mm above the pipette insertion point (speed: 20 mm/sec) 
 3. Optional: Determine if the pipette tip is at a blood vessel 
 
-A) If half of the 8x8 pixels around the pipette tip are determined to be blood vessel, initiate evasion action. 
+* A) If half of the 8x8 pixels around the pipette tip are determined to be blood vessel, initiate evasion action. 
 
-B) Conduct similar determination in three directions (excluding the negative Y-axis direction overlapping with the pipette image) and move to 1 mm above that point. 
+* B) Conduct similar determination in three directions (excluding the negative Y-axis direction overlapping with the pipette image) and move to 1 mm above that point. 
 
-C) Move to 0.2 mm above the pipette insertion point and repeat the loop from A) until the insertion becomes possible. 
+* C) Move to 0.2 mm above the pipette insertion point and repeat the loop from A) until the insertion becomes possible. 
 
-D) If it is determined that insertion is possible, exit the loop and proceed. 
+* D) If it is determined that insertion is possible, exit the loop and proceed. 
 
-E) After three repetitions, stop and request manual movement from the User. 
+* E) After three repetitions, stop and request manual movement from the User. 
 
 4. Change speed to 5 mm/sec, angles and move to the surface of the brain. After that, set a new coordinate system INJ. This aligns the perpendicular line to the brain surface with the X-axis of the device, and X-axis movement commands correspond directly to depth specifications. 
 5. Injection
 
-A) Mouse: From 0.3 mm above the insertion point, temporarily insert to a depth of 0.6~0.8 mm at a speed of 6 mm/sec to puncture the dura mater. Then, move to the target position at a speed of 0.1 mm/sec and remain stationary for a time specified in the parameters (15-30 sec; for backflow prevention). Perform the injection.
+* A) Mouse: From 0.3 mm above the insertion point, temporarily insert to a depth of 0.6~0.8 mm at a speed of 6 mm/sec to puncture the dura mater. Then, move to the target position at a speed of 0.1 mm/sec and remain stationary for a time specified in the parameters (15-30 sec; for backflow prevention). Perform the injection.
 
-B) Marmoset: Move to the target position at a speed of 0.1 mm. Remain stationary for a time specified in the parameters (5-10 sec), then perform the injection. 
+* B) Marmoset: Move to the target position at a speed of 0.1 mm. Remain stationary for a time specified in the parameters (5-10 sec), then perform the injection. 
 
 6. Move to 0.2 mm above the insertion point (speed: 0.1 mm/sec) 
 7. Move to 1 mm above the insertion point (speed: 20 mm/sec) 
