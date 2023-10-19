@@ -26,8 +26,8 @@ We've provided an overview below to help you navigate each part of the platform,
 ### 2. Getting familiar with the ARViS scripts
 - [Visit the workflow page](#) to understand how to use it.
 - Visit the main scripts listed below to get familiar with each procedure.
- * [main.m](#)
- * [TCPCalibration.m](#)
- * [ScanSurface.m](#)
- * [IntegrateSurface.m](#)
+  * [main.m](#)
+  * [TCPCalibration.m](#)
+  * [ScanSurface.m](#)
+  * [IntegrateSurface.m](#)
 - Visit the [ARViS GitHub repository](#).
