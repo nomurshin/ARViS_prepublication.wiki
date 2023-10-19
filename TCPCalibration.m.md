@@ -84,8 +84,15 @@ Camera calibration involves estimating both internal parameters (unique to each 
 - **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the `estimateCameraParameters` function in Matlab's Computer Vision Toolbox.
 The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute `CameraInit.m` script to calibrate the internal parameters.
 
-- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{\text{Pipette}}^{Li}`$ and the other from Camera R $`\mathbf{P}_{\text{Pipette}}^{Ri}`$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
-$`\mathbf{P}_{\text{Pipette}}^{Li} \cdot E \cdot \mathbf{P}_{\text{Pipette}}^{Ri}^T = 0 (i = 0,1,2,\dots,n) \dots (6)`$
+- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{\text{Pipette}\text{(i)}}^{L}`$ and the other from Camera R $`\mathbf{P}_{\text{Pipette}\text{(i)}}^{R}`$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
+$`\begin{pmatrix}
+\mathbf{P}_{\text{Pipette}\text{(i)}}^{L}\\
+1
+\end{pmatrix} \cdot \mathbf{E} \cdot 
+\begin{pmatrix}
+\mathbf{P}_{\text{Pipette}\text{(i)}}^{R}\\
+1
+\end{pmatrix}^T = 0  (i = 0,1,2,\dots,n) \dots (6)`$
 
 Next, the `relativeCameraPose` function calculates the relative rotation and translation from Camera L to Camera R from the essential matrix.
 
@@ -102,31 +109,31 @@ Here, we sum up the existing coordinate systems and introduce some additional on
 
 **Objective**
 
-The goal of this section is to estimate $'P_{Pipette}^B'$, the coordinate of the pipette tip in frame {B} when the robot is in the initial position.
+The goal of this section is to estimate $`\mathbf{P}_\text{Pipette}^B`$, the coordinate of the pipette tip in frame {B} when the robot is in the initial position.
 
 **Formulation**
 
-By moving the pipette within the camera's frame, we estimate $P_{Pipette}^B$ from the relationship between the motion recorded by the robot for the i-th time and the motion estimated from the camera for the i-th time.
-$P_{Pipette}^B$ is expressed in two different ways. The first one is, 
+By moving the pipette within the camera's frame, we estimate $`\mathbf{P}_\text{Pipette}^B`$ from the relationship between the motion recorded by the robot for the _i_-th time and the motion estimated from the camera for the _i_-th time.
+$`\mathbf{P}_\text{Pipette}^B`$ is expressed in two different ways. The first one is, 
 
-$P_{Pipette}^B = R_E^B i \cdot P_{Pipette}^E + t_{EB}^i (i = 0,1,2,\cdots,n)$, (7)
+$`\mathbf{P}_\text{Pipette}^B = \mathbf{R}_{E(i)}^B \cdot \mathbf{P}_\text{Pipette}^E + \mathbf{t}_{E(i)}^B (i = 0,1,2,\cdots,n) \dots (7)`$
 
-where $P_{Pipette}^B$ and $P_{Pipette}^E$ are 3x1 vectors in this section, and $t_{E}^B i$ and $R_E^B i$ are the translation and rotation of the effector in the frame {B} after i-th movement. $P_{Pipette}^E$ is the only unknown variable to calculate $P_{Pipette}^B$ in equation (7), so we aimed to calculate $P_{Pipette}^E$ below. The latter expression using the camera system coordinate {C} is,
+where $\mathbf{P}_\text{Pipette}^B$ and $\mathbf{P}_\text{Pipette}^E$ are $3\times1$ vectors in this section, and $\mathbf{t}_{Ei}^B i$ and $\mathbf{R}_{Ei}^B$ are the translation and rotation of the effector in the frame {B} after _i_-th movement. $\mathbf{P}_\text{Pipette}^E$ is the only unknown variable to calculate $P_{Pipette}^B$ in equation (7), so we aimed to calculate $\mathbf{P}_{Pipette}^E$ below. The latter expression using the camera system coordinate {C} is,
 
-$P_{Pipette}^B = R_C^B \cdot P_{Pipette}^C i + t_{CB} (i = 0,1,2,\cdots,n)$, (8)
+$`\mathbf{P}_\text{Pipette}^B = \mathbf{R}_C^B \cdot \mathbf{P}_\text{Pipette(i)}^C + \mathbf{t}_C^B (i = 0,1,2,\cdots,n) \dots (8)`$
 
-where $R_C^B$ and $t_C^B$ are the rotation and translation of the camera system in the frame {B} respectively, which are unknown here. $P_{Pipette}^C i$ is the position of the pipette tip in frame {C} after i-th movement. By solving Equations (7) and (8) simultaneously, the following equation is obtained:
+where $\mathbf{R}_C^B$ and $mathbf{t}_C^B$ are the rotation and translation of the camera system in the frame {B} respectively, which are unknown here. $\mathbf{P}_\text{Pipette(i)}^C$ is the position of the pipette tip in frame {C} after _i_-th movement. By solving Equations (7) and (8) simultaneously, the following equation is obtained:
 
-$R_C^B \cdot P_{Pipette}^C i + t_{CB} = R_{EB}^i \cdot P_{Pipette}^E + t_{EB}^i (i = 0,1,2,\cdots,n)$. (9)
+$`\mathbf{R}_C^B \cdot \mathbf{P}_\text{Pipette(i)}^C + \mathbf{t}_{C}^B = \mathbf{R}_{Ei}^B \cdot \mathbf{P}_\text{Pipette}^E + \mathbf{t}_{Ei}^B (i = 0,1,2,\cdots,n). \dots (9)`$
 
-It is impossible to obtain $P_{Pipette}^E$ directly, but by subtracting equation (8) when i=0 from the equation (9) after i-th movement while keeping a fixed rotation of the end effector, equation (10) can be obtained, since $R_E^B$: the rotation of the effector in frame {B}, $R_C^B$, $t_C^B$, and $P_{Pipette}^E$ are constant.
+It is impossible to obtain $\mathbf{P}_\text{Pipette}^E$ directly, but by subtracting equation (8) when $i=0$ from the equation (9) after _i_-th movement while keeping a fixed rotation of the end effector, equation (10) can be obtained, since $\mathbf{R}_E^B$: the rotation of the effector in frame {B}, $\mathbf{R}_C^B$, $\mathbf{t}_C^B$, and $\mathbf{P}_{Pipette}^E$ are constant.
 
-$R_C^B \cdot (P_{Pipette}^C i - P_{Pipette}^C 0) = t_{EB}^i - t_{EB}^0 (i = 0,1,2,\cdots,n)$ (10)
+$`\mathbf{R}_C^B \cdot (\mathbf{P}_\text{Pipette(i)}^C - \mathbf{P}_\text{Pipette(0)}^C) = \mathbf{t}_{Ei}^B - \mathbf{t}_{E0}^B (i = 0,1,2,\cdots,n) \dots (10) `$
 
-Here, we can obtain $R_C^B$ using singular value decomposition (SVD).
-Next, by subtracting equation (9) when i=0 from the equation (9) after i-th movement with rotation, a following equation is obtained and $P_{Pipette}^E$ can be calculated using SVD.
+Here, we can obtain $\mathbf{R}_C^B$ using singular value decomposition (SVD).
+Next, by subtracting equation (9) when $i=0$ from the equation (9) after _i_-th movement with rotation, a following equation is obtained and $\mathbf{P}_\text{Pipette}^E$ can be calculated using SVD.
 
-$(R_E^B i - R_E^B 0) \cdot P_{Pipette}^E = R_C^B \cdot (P_{Pipette}^C i - P_{Pipette}^C 0) - (t_{EB}^i - t_{EB}^0) (i = 0,1,2,\cdots,n)$. (11)
+$`(\mathbf{R}_{Ei}^B - \mathbf{R}_{E0}^B) \cdot \mathbf{P}_\text{Pipette}^E = \mathbf{R}_C^B \cdot (\mathbf{P}_\text{Pipette(i)}^C - \mathbf{P}_{Pipette(0)}^C) - (\mathbf{t}_{Ei}^B - \mathbf{t}_{E0}^B) (i = 0,1,2,\cdots,n). \dots (11)`$
 
 
 
