@@ -1,5 +1,3 @@
-# Workflow
-
 Here, we describe the step-by-step workflow of ARViS. For further details about each step, refer to the [main scripts page](#).
 
 1. **Open main.m script on MATLAB**  
