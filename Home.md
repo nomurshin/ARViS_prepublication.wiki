@@ -6,7 +6,7 @@ The ARViS is designed to perform multiple injections onto the cortex of mice and
 
 ## Feature Highlights
 - ~50 μm accuracy
-- >100 sequential injections
+- \>100 sequential injections
 - 20 sec traveling time per site
 - Flexible setting of injection regions
 - 7 x 14 mm wide-field imaging
