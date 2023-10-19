@@ -1,0 +1,1 @@
+The design files for the mounting parts on the stage can be found in the Custom_components folder of this repository. These files are saved as Fusion 360 design file. The bodies can be printed using the Formlabs Form3 printer and their black resin.
