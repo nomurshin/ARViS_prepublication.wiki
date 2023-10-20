@@ -48,14 +48,14 @@ The `ScanSurface.m` script is devised to scan the three-dimensional surface of t
 
 # Detailed Explanation
 
-## 1. Registration of Laser and Pipette Tip Coordinates
+## 1. Register Laser and Pipette Tip Coordinates
 - A hollow metal rod is used as a reference point. First, the glass pipette tip is manually moved to the central position of the metal rod, and its coordinates are recorded. Subsequently, upon executing this section, the robot automatically moves the laser's measurement point near the reference point and initiates a protocol to search for the central position of the metal rod. By aligning the coordinates of the glass pipette tip when it's positioned at the reference point with the coordinates of the reference point measured by the laser, a coordinate transformation between the glass pipette tip and the laser's measurement point is obtained.
 
-## 2. Brain Surface Measurement by Laser
+## 2. Measure Brain Surface with Laser
 - Users should record the vascular pattern below the Bregma during craniotomy, since the laser point should be guided below the Bregma manually. Although this step is essential for correlating the AP-ML coordinate in mice with the 3D structure data recorded by the laser, it does not impact the accuracy of injection. Thus, if a precise AP-ML specification is not required, approximation is acceptable. Afterward, since the pipette could obstruct subsequent steps, it's moved upward using an electric actuator.
 - A region of ±5 mm × ±4.5mm (AP axis×ML axis) centered on the Bregma is scanned. The measured points are distributed in 0.2 mm spacing along AP axis and 0.13 mm along the ML axis. 
 
-## 3. Brain Surface Interpolation
+## 3. Interpolate Brain Surface
 - It deploys differentiated strategies for marmosets and mice to interpolate the brain surface, either estimating parameters of a quadratic surface using robust least squares and employing a `scatteredInterpolant` function or fitting 3D template data from the Allen Mouse Brain Atlas CCFv3 to the laser-measured data using an Affine transformation.
 
 ### For Marmosets
@@ -71,7 +71,7 @@ $`Z = P_{00} + P_{10}X + P_{01}Y + P_{11}XY + P_{20}X^2 + P_{02}Y^2 + P_{21}X^2Y
 3. Steps A and B are repeated to estimate the Affine transformation parameters that minimize the DP error. 
 4. The three-dimensional interpolation model is computed based on the transformed 3D template data using the `scatteredInterpolant` function.
 
-## 4. Capturing Brain Surface Vascular Patterns
+## 4. Capture Vascular Patterns on the Brain Surface
 Utilizing the 3D interpolation model developed in the previous step, photos are captured while maintaining a constant distance between the brain surface and the camera. Image acquisition points are predefined where:
 
  ![CameraCapturePos_YZ](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/9886ab1e-0148-439a-bda0-505123f374cc)
@@ -80,7 +80,7 @@ The Y-axis corresponds to the ML (Medio-Lateral) axis.
 The Z-axis inversely corresponds to the AP (Anterior-Posterior) axis in mice.
 The coordinates and data acquisition points can be modified by altering the `initgrid_for_mice.mat` file.
 
-## 5.	Image Data Cropping for SA-UNet
+## 5.	Crop Image Data for SA-UNet
 - After capturing the brain surface vascular patterns, the script proceeds to prepare the images for processing through the SA U-Net. The pipette is repositioned to its initial location, and a photograph of its tip is taken. Subsequently, the coordinates of the pipette tip within the image are identified. All the images captured in step 5 are cropped into a squared area centered on this point in dimensions of $`1024\times1024`$ pixels for mice and $`1536\times1536`$ pixels for marmosets, ensuring the center of each image aligns with the coordinate on the 3D stereo data at the time of capture.
 
 - The cropped images are stored in the u-net directory, and their field of view spans $`3.8\times3.8 mm^2`$ for mice and $`5.7\times5.7 mm^2`$ for marmosets. These cropped images, now optimized for dimension and resolution, are ready for further processing and analysis through the SA U-Net, enabling detailed segmentation of blood vessels using the neural network. 
