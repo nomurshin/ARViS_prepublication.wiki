@@ -1,16 +1,16 @@
-Here, we describe the step-by-step workflow of ARViS. For further details about each step, refer to the [main scripts page](#).
+Here, we describe the step-by-step workflow of ARViS. For further details about each step, refer to the [main scripts page](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m).
 
-1. **Open main.m script on MATLAB**  
+1. **Open [`main.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m) script on MATLAB**  
    The execution procedure for each step is described in this script, along with the actual injection operation. Follow the comments to execute each section of the script sequentially on MATLAB.
    
 2. **Device initialization**  
-   Turn on the Hexapod and establish the connection to your computer by running the Device Initialization section in the main.m script.
+   Turn on the Hexapod and establish the connection to your computer by running the Device Initialization section in the [`main.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m) script.
 
 3. **Pipette preparation**  
    Fill the glass pipette with mineral oil and attach it to the injector.
 
 4. **Calibration of cameras (Only for the first-time use)**  
-   Execute `CameraInit.m` to measure the internal parameters of the naïve camera.
+   Execute [`CameraInit.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#CameraInit.m) to measure the internal parameters of the naïve camera.
 
 5. **Tool center point calibration**  
    Execute `TCPCalibration.m` to achieve precise rotational movement. This step involves:
