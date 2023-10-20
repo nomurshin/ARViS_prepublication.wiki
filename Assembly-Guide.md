@@ -1,5 +1,3 @@
-The design files for the mounting parts on the stage can be found in the Custom_components folder of this repository. These files are saved as Fusion 360 design file. The bodies can be printed using the Formlabs Form3 printer and their black resin.
-
 # Introduction
 This Wiki outlines the steps necessary for assembling ARVIS. The project's CAD data, custom parts, and commercially available parts list are stored in the "ARVIS for publication v4.f3z", custom parts directory, and "partslist_thorlabs.xls" files respectively.
 
