@@ -31,4 +31,4 @@
 
 
 
-Please refer to /CAD/Parts List.xls for the complete list.
+Please refer to /CAD/Parts List.xls for the [complete list](https://github.com/nomurshin/ARViS_prepublication/blob/main/CAD/Parts%20List.xls).
