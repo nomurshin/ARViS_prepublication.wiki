@@ -1,8 +1,8 @@
 # Introduction
-This Wiki outlines the steps necessary for assembling ARViS. The project's CAD data, custom parts, and commercially available parts list are stored in the "ARVIS for publication v4.f3z", custom parts directory, and "Parts List.xls" files respectively.
+This Wiki outlines the steps necessary for assembling ARViS. The project's CAD data, custom parts, and commercially available parts list are stored in the "ARVIS for publication.f3z", custom parts directory, and "Parts List.xls" files respectively.
 
 # Prerequisites
-- Install Fusion360 and download the "ARVIS for publication v4.f3z" file.
+- Install Fusion360 and download the "ARVIS for publication.f3z" file.
 - Manufacture the custom parts located in the /CAD/custom parts directory using machining processes. All custom parts are made from standard grade aluminum material (A5052). Utilization of Rapid prototyping services like [Protolabs](https://www.protolabs.com/) is suitable. Standard precision is sufficient.
 - Acquire components like cameras and lenses. The parts available from Thorlabs are listed in the "partslist_thorlabs.xls" file.
 
