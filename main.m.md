@@ -94,5 +94,3 @@ To enhance your understanding of our protocol, we've provided a detailed step-by
 8. Change the coordinate system from INJ to BREGMA.
 9. Move to 4 mm above the insertion point and reset the angle to the initial position. 
 10. Repeat step 2 – 10 until all injections are completed or the process is canceled by the user.
-
-Next: [**`TCPCalibration.m`**](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m)
