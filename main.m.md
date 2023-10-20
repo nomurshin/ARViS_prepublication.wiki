@@ -1,19 +1,21 @@
-The ‘main.m’ script provides a systematic procedure to facilitate automated injections using a robotic device. The script encompasses several vital steps: initializing the device, managing data I/O, planning the injection procedure (including site selection, placement, and order determination), and controlling the injector. Safety, optimization, and manual intervention (if needed) are incorporated within the steps to ensure precise and reliable injections.
+The `main.m` script provides a systematic procedure to facilitate automated injections using a robotic device. The script encompasses several vital steps: initializing the device, managing data I/O, planning the injection procedure (including site selection, placement, and order determination), and controlling the injector. Safety, optimization, and manual intervention (if needed) are incorporated within the steps to ensure precise and reliable injections.
 
-## Usage
+# Usage
 
 The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially on MATLAB. 
 
-### 1. Device Initialization and Data I/O Process:
+## 1. Device Initialization and Data I/O Process
 - Just execute this section to connect to and initialize the robotic device.
 - Subsequently, necessary parameters and data are imported, and directories for saving results are established.
-  **Note:** Please be sure to turn on the device before executing this section. When the connection to the device is not established for some reason, it raises error message: “Connection to the device is not established.” 
+> [!NOTE]
+> **Please be sure to turn on the device before executing this section**. When the connection to the device is not established for some reason, it raises error message: `Connection to the device is not established.`
 
-### 2. Execution of Other Scripts:
-- Follow the comments on the script and run other scripts sequentially (e.g., “TCPCalibration.m”, “ScanSurface.m”, and “IntegrateSurface.m”).
-  **Note:** All the scripts above should be executed in the same workspace as main.m.
+## 2. Execution of Other Scripts
+- Follow the comments on the script and run other scripts sequentially (e.g., [`TCPCalibration.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m), [`ScanSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m), and [`IntegrateSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/IntegrateSurface.m)).
+> [!IMPORTANT]
+> All the scripts above should be executed in the same workspace as `main.m`.
 
-### 3. Injection Planning:
+## 3. Injection Planning:
 This section is separated into three parts:
 A. Define the arrangement parameters and adjust the injection site area.
    - In the initial section, you will define two parameters: the distance between injection sites and the safety margin from the vessels. 
@@ -24,44 +26,46 @@ B. Arrange the injection sites.
 C. Calculate the insertion angles and ordering.
    - Just execute this section to determine the order and angle of the injections.
 
-### 4. Injector Control:
+## 4. Injector Control:
 - You should check the following BEFORE executing.
   - Parameters for injection
   - Change Nanoject to INJECT mode.
 - Execute the section to start automated injection.
-  **Note:** A cancel button is displayed, allowing for the interruption of movement as needed.
+> [!NOTE]
+> A cancel button is displayed, allowing for the interruption of movement as needed.
 
-## User Input
+# User Input
 
-### Injection Planning:
+## Injection Planning:
 - Distance between injection sites
 - (Optional) Safety margins from vessels
 - (Optional) Coordinates for the injection area.
   
-### Injector Control:
+## Injector Control:
 - Volume, rate, and depth of the injection.
 
-## Detailed Explanation
+# Detailed Explanation
 
-### 1. Device Initialization:
-- `DeviceInit`: Establishes a connection between MATLAB and the robot (default is Hexapod, but customizable). Then, it initializes the device movement.
-- `DeviceWrapper`: Generates an instance of the device to enable control and interaction via various methods.
-  **Note:** When you want to use another device than the Hexapod, please edit ‘DeviceInit.m’ and ‘DeviceWrapper.m’.
+## 1. Device Initialization
+- [`DeviceInit`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#deviceinit.m): Establishes a connection between MATLAB and the robot (default is Hexapod, but customizable). Then, it initializes the device movement.
+- [`DeviceWrapper`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#devicewrapper.m): Generates an instance of the device to enable control and interaction via various methods.
+> [!NOTE]
+> When you want to use another device than the Hexapod, please edit ‘DeviceInit.m’ and ‘DeviceWrapper.m’.
 
-### 2. Data I/O Process:
+## 2. Data I/O Process
 - Manages data importing and establishes directories for saving results.
 - It generates several directories including:
-  - “images/{Date of execution}/u_net” for saving the input images of SA-UNet.
-  - “images/{Date of execution}/masks” for saving the output result of SA-UNet.
+  - `images/{Date of execution}/u_net` for saving the input images of SA-UNet.
+  - `images/{Date of execution}/masks` for saving the output result of SA-UNet.
 
-### 3. Injection Planning:
+## 3. Injection Planning
 - Manual Setting: You need to define two parameters: the distance between injection sites and the safety margin from the vessels. After that, define injection areas by manipulating vertexes of the boundary on a MATLAB figure.
-- Placement of Injection Sites: Utilizing `OptimLocate.m`, optimally place injection sites while respecting safety margins from blood vessels.
+- Placement of Injection Sites: Utilizing [`OptimLocate.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#omtimlocate.m), optimally place injection sites while respecting safety margins from blood vessels.
 - Arrangement Verification: Using an interactive figure, ensure the arrangement of injection sites is accurate and adjust manually if necessary.
 - Determining Injection Order: Determine the sequence of sub-optimal injections, prioritizing central sites and incrementally including peripheral sites.
 - Angle Calculation: Calculate vectors perpendicular to the surface at injection sites.
 
-### 4. Injector Control:
+## 4. Injector Control:
 To enhance your understanding of our protocol, we've provided a detailed step-by-step guide to the injection process.
 
 1. Wait at 3 mm above the brain surface just below the Bregma (we refer to it as Bregma point). Current coordinate system is called BREGMA system, where the origin is at the Bregma point and the axes direction is the same as base frame. 
@@ -81,7 +85,7 @@ To enhance your understanding of our protocol, we've provided a detailed step-by
 4. Change speed to 5 mm/sec, angles and move to the surface of the brain. After that, set a new coordinate system INJ. This aligns the perpendicular line to the brain surface with the X-axis of the device, and X-axis movement commands correspond directly to depth specifications. 
 5. Injection
 
-* A) Mouse: From 0.3 mm above the insertion point, temporarily insert to a depth of 0.6~0.8 mm at a speed of 6 mm/sec to puncture the dura mater. Then, move to the target position at a speed of 0.1 mm/sec and remain stationary for a time specified in the parameters (15-30 sec; for backflow prevention). Perform the injection.
+* A) Mouse: From 0.3 mm above the insertion point, temporarily insert to a depth of 0.6-0.8 mm at a speed of 6 mm/sec to puncture the dura mater. Then, move to the target position at a speed of 0.1 mm/sec and remain stationary for a time specified in the parameters (15-30 sec; for backflow prevention). Perform the injection.
 
 * B) Marmoset: Move to the target position at a speed of 0.1 mm. Remain stationary for a time specified in the parameters (5-10 sec), then perform the injection. 
 
