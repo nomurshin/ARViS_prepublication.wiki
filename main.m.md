@@ -47,8 +47,8 @@ C. Calculate the insertion angles and ordering.
 # Detailed Explanation
 
 ## 1. Device Initialization
-- [`DeviceInit`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#deviceinit.m): Establishes a connection between MATLAB and the robot (default is Hexapod, but customizable). Then, it initializes the device movement.
-- [`DeviceWrapper`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#devicewrapper.m): Generates an instance of the device to enable control and interaction via various methods.
+- [`DeviceInit`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#deviceinitm): Establishes a connection between MATLAB and the robot (default is Hexapod, but customizable). Then, it initializes the device movement.
+- [`DeviceWrapper`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#devicewrapperm): Generates an instance of the device to enable control and interaction via various methods.
 > [!NOTE]
 > When you want to use another device than the Hexapod, please edit ‘DeviceInit.m’ and ‘DeviceWrapper.m’.
 
@@ -60,7 +60,7 @@ C. Calculate the insertion angles and ordering.
 
 ## 3. Injection Planning
 - Manual Setting: You need to define two parameters: the distance between injection sites and the safety margin from the vessels. After that, define injection areas by manipulating vertexes of the boundary on a MATLAB figure.
-- Placement of Injection Sites: Utilizing [`OptimLocate.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#omtimlocate.m), optimally place injection sites while respecting safety margins from blood vessels.
+- Placement of Injection Sites: Utilizing [`OptimLocate.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#omtimlocatem), optimally place injection sites while respecting safety margins from blood vessels.
 - Arrangement Verification: Using an interactive figure, ensure the arrangement of injection sites is accurate and adjust manually if necessary.
 - Determining Injection Order: Determine the sequence of sub-optimal injections, prioritizing central sites and incrementally including peripheral sites.
 - Angle Calculation: Calculate vectors perpendicular to the surface at injection sites.
