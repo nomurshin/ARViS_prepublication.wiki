@@ -42,16 +42,15 @@ N0 = Ne+10;
 
 4. Iterative Refinement:
    - Loop until conditions are satisfied:
-     - Relaxation Phase: Place N injection sites in the region at least a safety margin distance away from vessels.
-     - Reduction Phase: Determine the responsible region for each injection site S_i by considering the pixels closest to it. The areas of each responsible region are calculated, and then the mean value of them is obtained. If the mean is less than the expected value B,
- reduce the smallest two and add one new injection site, then return to the Relaxation Phase.
+     - Relaxation Phase: Pixels in the region at least a safety margin distance away from vessels are gathered into N clusters using kmeans++ algorithm. Then, the nearest coordinates from each centroid of the cluster will be the injection sites.
+     - Reduction Phase: Determine the responsible region for each injection site $S_i$ by considering the pixels closest to it. The boundary of the responsible region is called Voronoi boundary. The areas of each Voronoi region are calculated, and then the mean value of them is obtained. If the mean is less than the expected value B, reduce the smallest two and add one new injection site, then return to the Relaxation Phase.
 
 5. Final Placement:
    - The loop results in the final positioning of the injection sites.
 
 **Additional Notes**
 - The `results` parameter is obtained from [`CulcVesselDistMat.m`](#culcvesseldistmatm), which might involve computations related to vessel distances and non-vessel surfaces, and it's vital to understand its structure and contents for effective utilization in [`OptimLocate`](#optimlocatem).
-- To calculate the area of the responsible areas for each injection site, we used `VoronoiLimit` function [(Jakob Sievers, 2022)] obtained from MATLAB Central File Exchange.
+- To calculate the area of the Voronoi regions for each injection site, we used `VoronoiLimit` function [(Jakob Sievers, 2022)] obtained from MATLAB Central File Exchange.
 
 **Example Usage**
 ```
