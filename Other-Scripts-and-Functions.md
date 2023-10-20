@@ -19,19 +19,26 @@ function target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S)
 1. Area Calculation:
    - The area A of the injection range is calculated, focusing on Y, Z coordinates and using the `convhull` function.
 ```
-Boundary = [   
+Boundary = [[0.4,2.9];[2.5,3.5];[2.5,-0.6];[1.3,-2.3];[0.3,-2.4];[1.5,4.0]]; % Sample data (units: mm)
 [~,A] = convhull(Boundary)
-> A = 9.09
+> A = 11.66
 ```
 2. Area per Injection Site:
    - The area per injection site B is calculated based on a user-defined distance x (in mm). A hexagonal arrangement is employed to achieve a planar closest-packing configuration, which ensures that the injection sites are uniformly distributed across the area while maintaining the specified distance between them. The hexagonal (or honeycomb) pattern is widely recognized as the most efficient packing arrangement in two-dimensional space, providing the highest density and uniformity of points, which is crucial for achieving optimal and uniform injection site placement.
 $`B=\frac{\sqrt3\times x^2}{2}\ \cdots\ (17)'$
-   - Example: If $`x=0.4\mathrm{mm},then, B=0.1386\mathrm{mm}^2`$
-
-	Initial Number of Injection Sites $`\left(N_0\right)`$:
+```
+x = 0.4; % Sample data (units: mm)
+B = sqrt(3)*x^2/2;
+> B = 0.1386
+```
+3. Initial Number of Injection Sites $`\left(N_0\right)`$:
    - $N_0$ is determined by $N_e$, which is rounded value of the total area A divided by the area per site B to nearest integer, and adding 10.
-	Example: For $`\ x\ =\ 0.4\ mm,\ \ N_0=N_e+10=round\left(A/B\right)+10=76`$
-
+```
+Ne = round(A/B);
+> Ne = 84
+N0 = Ne+10;
+> N0 = 94
+```
 
 4. Iterative Refinement:
    - Loop until conditions are satisfied:
@@ -47,19 +54,12 @@ $`B=\frac{\sqrt3\times x^2}{2}\ \cdots\ (17)'$
 - To calculate the area of the responsible areas for each injection site, we used `VoronoiLimit` function [(Jakob Sievers, 2022)] obtained from MATLAB Central File Exchange.
 
 **Example Usage**
-% Define parameters
-results = ...;  % Obtained from CulcVesselDistMat.m
-boundary = ...;  % Define matrix
-targetlen = 0.4;  % Example value in mm
-distlimit = 0.06;  % Example value
-F2S = 
-
-**Execute the function**
 ```
 target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S);
 ```
 
 **References**
+
 Jakob Sievers (2022). VoronoiLimit(varargin) 
 [https://www.mathworks.com/matlabcentral/fileexchange/34428-voronoilimit-varargin](https://www.mathworks.com/matlabcentral/fileexchange/34428-voronoilimit-varargin), 
 MATLAB Central File Exchange. Retrieved April 5, 2022.
@@ -111,7 +111,7 @@ C887 = DeviceInit(connection, comPort, baudRate, ip, port);
 ```
 Parameters are optional and if not provided, default values will be utilized.
 
-**Notes**
+**Additional Notes**
 
 - Ensure the PI MATLAB Driver GCS2 is installed and correctly pathed in the script.
 - Modifications to this script and "DeviceWrapper.m" may be necessary for different robotic devices or specific use-cases.
@@ -185,7 +185,7 @@ device.MOV('x y', [2,3]);
 position = device.WAIT();
 ```
 
-**Notes**
+**Additional Notes**
 - The purpose of `DeviceWrapper` is to allow users to interface with robotic devices in a simplified and consistent manner without needing to manage the specific details and commands of the device directly.
 - To use different robotic devices or adapt to specific use-cases, modifications may be necessary.
 - Ensure that the methods and their parameters align with the capabilities and requirements of the robotic device being used.
