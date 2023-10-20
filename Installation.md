@@ -1,16 +1,14 @@
-# Installation
-
 All scripts of the ARViS platform are written as MATLAB scripts, except for SA-UNet and Autostitch.
 
-## How to Install
+# How to Install
 
 1. Fork, clone, or copy the repository to your local computer.
 2. [Download MATLAB R2021b](https://www.mathworks.com/products/matlab.html).
 3. Download the related toolboxes listed below from the MATLAB Add-On Manager.
-4. Download SA-UNet and create a Python environment to execute it.
-5. Download Autostitch.
+4. Download [SA-UNet](https://github.com/clguo/SA-UNet) and create a Python environment to execute it.
+5. Download [Autostitch](http://matthewalunbrown.com/autostitch/autostitch.html).
 
-## Dependencies
+# Dependencies
 
 The environment specifications are as follows:
 
