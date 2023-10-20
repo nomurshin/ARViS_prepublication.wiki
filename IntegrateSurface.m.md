@@ -23,7 +23,7 @@ Points3D = F2S(PointsOnImage)
 ```
 -	S2F: Function object to convert the coordinates on 3D surface point clouds to those on the stitched image. 
 ```
-PointsOnImage = F2S(Points3D)
+PointsOnImage = S2F(Points3D)
 ```
 
 ## Detailed Explanation
