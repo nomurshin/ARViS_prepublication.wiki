@@ -15,7 +15,7 @@ The execution procedure for each step is described in this script. Just follow t
 > [!IMPORTANT]
 > All the scripts above should be executed in the same workspace as `main.m`.
 
-## 3. Injection Planning:
+## 3. Injection Planning
 This section is separated into three parts:
 A. Define the arrangement parameters and adjust the injection site area.
    - In the initial section, you will define two parameters: the distance between injection sites and the safety margin from the vessels. 
@@ -26,7 +26,7 @@ B. Arrange the injection sites.
 C. Calculate the insertion angles and ordering.
    - Just execute this section to determine the order and angle of the injections.
 
-## 4. Injector Control:
+## 4. Injector Control
 - You should check the following BEFORE executing.
   - Parameters for injection
   - Change Nanoject to INJECT mode.
@@ -36,12 +36,12 @@ C. Calculate the insertion angles and ordering.
 
 # User Input
 
-## Injection Planning:
+## Injection Planning
 - Distance between injection sites
 - (Optional) Safety margins from vessels
 - (Optional) Coordinates for the injection area.
   
-## Injector Control:
+## Injector Control
 - Volume, rate, and depth of the injection.
 
 # Detailed Explanation
@@ -65,7 +65,7 @@ C. Calculate the insertion angles and ordering.
 - Determining Injection Order: Determine the sequence of sub-optimal injections, prioritizing central sites and incrementally including peripheral sites.
 - Angle Calculation: Calculate vectors perpendicular to the surface at injection sites.
 
-## 4. Injector Control:
+## 4. Injector Control
 To enhance your understanding of our protocol, we've provided a detailed step-by-step guide to the injection process.
 
 1. Wait at 3 mm above the brain surface just below the Bregma (we refer to it as Bregma point). Current coordinate system is called BREGMA system, where the origin is at the Bregma point and the axes direction is the same as base frame. 
@@ -94,3 +94,5 @@ To enhance your understanding of our protocol, we've provided a detailed step-by
 8. Change the coordinate system from INJ to BREGMA.
 9. Move to 4 mm above the insertion point and reset the angle to the initial position. 
 10. Repeat step 2 – 10 until all injections are completed or the process is canceled by the user.
+
+Next: [**`TCPCalibration.m`**](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m)
