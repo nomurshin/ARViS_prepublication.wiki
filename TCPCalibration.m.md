@@ -1,6 +1,6 @@
 `TCPCalibration.m` facilitates the calibration of the Tool Center Point (TCP) within a robotic system, crucial for enhancing control in rotational operations. It achieves this by detecting pipette tip movements through video input or captured images, and aligning it with a designated pivot point.
 
-## Usage
+# Usage
 1.	Set up for cameras:
 -	**Execute this section** to initiate the camera object and commence capturing.
 -	Ensure the pipette tip is sharply in focus in both cameras here.
@@ -9,7 +9,7 @@
 3.	TCP calibration:
 -	**Just execute this section**. It computes the pipette tip’s position and compensates for mechanical errors originating from the device.
 
-## User Input
+# User Input
 
 While the script doesn’t require explicit input through function arguments, it interfaces with several hardware components. Below is a guide on how the script interacts with the hardware and any configurations that might be necessary before execution.
 -	Camera objects: Ensure the parameters are correctly set to create camera objects. The parameters depend on your environment and cameras.
@@ -25,20 +25,20 @@ C887 = DeviceInit();
 Device = DeviceWrapper(C887);
 ```
 
-## Output
+# Output
 
 -	The coordinate of the pivot point that minimizes the pipette tip shift with rotation.
 -	3D interpolation object to estimate the mechanical error with angles of rotation.
 
-## Detailed Explanation
+# Detailed Explanation
 
-### Introduction
+## Introduction
 
 Ensuring pinpoint accuracy in robotic systems, especially those deploying pipette-like tools, relies profoundly on accurate calibration of the Tool Center Point (TCP). A precise alignment between the pipette tip and a specific pivot point becomes imperative, forming the core of the TCP calibration challenge. This meticulous alignment becomes particularly crucial when performing interventions that demand precision at the micron level, where the smallest misalignment can result in notable effects.
 
 This documentation seeks to shed light on the theoretical frameworks that govern the TCP calibration problem, unraveling the intricacies and challenges inherent in traditional approaches and their limitations. Subsequently, we introduce the TCPCalibration.m script, presenting it as a solution designed to automate and refine the calibration process, thus mitigating the highlighted challenges.
 
-#### Background
+## Background
 
 **Traditional Approaches to TCP Calibration**
 
@@ -56,7 +56,7 @@ Zhang et al.[1](#Reference) introduced a binocular vision-based approach to tack
 Additionally, given that our system requires significantly higher accuracy compared to their experimental setup, we had to address certain mechanical errors not covered in their research. These are elaborated upon in the "Compensation of Errors in TCP Calibration" section.
 
 
-### Inference of 3D Coordinate of the Pipette Tip with the Binocular System
+## Inference of 3D Coordinate of the Pipette Tip with the Binocular System
 
 **Objective**
 To estimate the camera matrices $`C^L`$ and $`C^R`$ that project the 3D coordinate of the pipette tip $`\mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} X & Y & Z & 1 \end{bmatrix}^T`$ – a camera coordinate system {C} - into the 2D coordinates of the pipette tip captured by Camera L and Camera R – pixel coordinate systems {L} and {R} -  denoted as $`P_{\text{Pipette}}^L = \begin{bmatrix} x^L & y^L & 1 \end{bmatrix}^T`$ and $`P_{\text{Pipette}}^R = \begin{bmatrix} x^R & y^R & 1 \end{bmatrix}^T`$ respectively.
@@ -64,7 +64,7 @@ To estimate the camera matrices $`C^L`$ and $`C^R`$ that project the 3D coordina
 **Formulation**
 The position of the pipette tip in frame {C} is transformed into 2D coordinates viewed from Camera L and Camera R as follows,
 
-$`w^L \mathbf{P}_{\text{Pipette}}^L = \mathbf{C}^L \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^L & 0 & c_x^L \\ 0 & a_y^L & c_y^L \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{I} | \mathbf{0} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C`$ ... (2)
+$`w^L \mathbf{P}_{\text{Pipette}}^L = \mathbf{C}^L \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^L & 0 & c_x^L \\ 0 & a_y^L & c_y^L \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{I} | \mathbf{0} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C \cdots (2)`$
 
 $`w^R \mathbf{P}_{\text{Pipette}}^R = \mathbf{C}^R \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^R & 0 & c_x^R \\ 0 & a_y^R & c_y^R \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{R} | \mathbf{t} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C \cdots (3)`$
 
@@ -78,7 +78,7 @@ Here, $`a_x`$, $`a_y`$ represent the scales in the x and y directions (pixel/mm)
 
 Note that Camera L doesn’t need translation neither rotation to project to the origin of frame {C} since it is the coordinate of Camera L itself, so external parameters are expressed as [I|0], where I is an identity matrix.
 
-### Camera Calibration
+## Camera Calibration
 Camera calibration involves estimating both internal parameters (unique to each camera and generally invariant) and external parameters (estimated every time the pipette is replaced due to potential changes in position and angles to focus on the pipette tip).
 
 - **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the `estimateCameraParameters` function in Matlab's Computer Vision Toolbox.
@@ -97,7 +97,7 @@ $`\begin{pmatrix}
 Next, the `relativeCameraPose` function calculates the relative rotation and translation from Camera L to Camera R from the essential matrix.
 
 
-### Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System
+## Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System
 
 After determining the 3D coordinates of the pipette tip in the camera system coordinates {C}, it's paramount to calculate transformation vector from the pipette tip to the pivot point. 
 Here, we sum up the existing coordinate systems and introduce some additional ones to formulate the calculation.
@@ -137,11 +137,11 @@ $`(\mathbf{R}_{Ei}^B - \mathbf{R}_{E0}^B) \cdot \mathbf{P}_\text{Pipette}^E = \m
 
 
 
-### Compensation of Errors in TCP Calibration
+## Compensation of Errors in TCP Calibration
 
 Ensuring accuracy in the Tool Center Point (TCP) calibration and associated processes requires meticulous error compensation. In this research, two key approaches were utilized to minimize errors and enhance precision during pipette navigation and positioning.
 
-#### Compensation of Error in camera calibration
+### Compensation of Error in camera calibration
 
 Ensuring accuracy in positioning requires addressing errors derived from pipette detection on captured images and camera calibration, affecting the estimation of $`\mathbf{R}_C^B`$ in equation (9). The M-estimator Sample Consensus (MSAC) Algorithm was implemented to navigate through these errors, following a five-step process:
 
@@ -168,7 +168,7 @@ with a threshold ($`T=0.015`$) is evaluated.
   
 - **Iteration and Adoption**: Steps (i) to (iv) are repeated, adopting($`\hat{\mathbf{R}_C^B}`$) that minimizes the cost function (12).
 
-#### Compensation of Error with Rotation
+### Compensation of Error with Rotation
 
 Addressing the deformation of the device due to its weight is pivotal, especially when we are using commercially available robots. The dislocation, invariant within the possible range of the position while injecting, led to the expression of the stage translation as:
 
@@ -184,5 +184,5 @@ A detailed, iterative grid searching and measurement procedure was employed to p
 
 Further efforts to reduce error included measuring $`\Delta\mathbf{t}(\mathbf{R}_E^B)=\left(t_x,t_y,t_z\right)^T`$ using a grid-based approach for both the V and W-axes and calculating regression models to estimate $`\Delta \mathbf{t}(\mathbf{R}_{Ei}^B)`$ from V and W angles, which minimized the maximum error of the pipette tip due to the rotation to less than 30μm.
 
-#### Reference
+### Reference
 [1] Zhang, L., Li, C., Fan, Y., Zhang, X. & Zhao, J. Physician-Friendly Tool Center Point Calibration Method for Robot-Assisted Puncture Surgery. _Sensors_ **21**, 366 (2021).
