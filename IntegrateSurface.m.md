@@ -1,14 +1,14 @@
-`IntegrateSurface.m` is a script that integrates the results from SA U-Net and computes the mapping between post-stitch vascular segmentation images and 3D stereoscopic data. It involves careful calculation and mapping processes to ensure that the visual data from images and the quantitative data from 3D stereoscopic measurements are accurately aligned and integrated.
+`IntegrateSurface.m` is a script that integrates the results from SA-UNet and computes the mapping between post-stitch vascular segmentation images and 3D stereoscopic data. It involves careful calculation and mapping processes to ensure that the visual data from images and the quantitative data from 3D stereoscopic measurements are accurately aligned and integrated.
 
-## Usage
+# Usage
 Just run this script!
 > [!IMPORTANT]
 > BEFORE executing this script, you should run Autostitch.exe and stitch all images under `images/{date of execution}/masks` directory. The default file name to import as a stitched result is pano.jpg.
 
-## Input
+# Input
 
-- SA U-Net Results:
-  - Segmented vascular patterns obtained from the SA U-Net saved under `images/{date of execution}/masks` directory.
+- SA-UNet Results:
+  - Segmented vascular patterns obtained from the SA-UNet saved under `images/{date of execution}/masks` directory.
 
 - 3D Stereoscopic Data:
   - Data obtained from the brain surface scanning process.
@@ -16,7 +16,7 @@ Just run this script!
 - Vascular Segmentation Image:
   - Stitched image (`pano.jpg`) obtained from previous steps.
 
-## Output
+# Output
 - F2S: Function object to convert the coordinates on the stitched image to those on 3D surface point clouds. 
 ```
 Points3D = F2S(PointsOnImage)
@@ -26,12 +26,12 @@ Points3D = F2S(PointsOnImage)
 PointsOnImage = S2F(Points3D)
 ```
 
-## Detailed Explanation
+# Detailed Explanation
 
-### Import Results from SA-UNet:
-   - The script begins by importing the results from the SA U-Net, which contain segmented vascular patterns vital for subsequent steps, ensuring that accurate and detailed visual data is available for integration.
+## Import Results from SA-UNet:
+   - The script begins by importing the results from the SA-UNet, which contain segmented vascular patterns vital for subsequent steps, ensuring that accurate and detailed visual data is available for integration.
 
-### Calculating the Mapping Between Post-Stitch Vascular Segmentation Image and 3D Stereoscopic Data:
+## Calculating the Mapping Between Post-Stitch Vascular Segmentation Image and 3D Stereoscopic Data:
    For the "image acquisition points" taken when photographing the brain's surface with a camera, there are two distinct representations: in 3D data form and on the stitched image. The objective is to establish a conversion between these two representations.
 
 1. Virtually adjust the 3D data by rotating it to align with the camera's perspective.
