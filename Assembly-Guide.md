@@ -1,5 +1,6 @@
 # Introduction
-This Wiki outlines the steps necessary for assembling ARViS. The project's CAD data, custom parts, and commercially available parts list are stored in the "ARVIS for publication.f3z", custom parts directory, and "Parts List.xls" files respectively.
+This Wiki outlines the steps necessary for assembling ARViS. The project's CAD data, custom parts, and commercially available parts list are stored in the [ARVIS for publication.f3z](https://github.com/nomurshin/ARViS_prepublication/blob/main/CAD/ARVIS%20for%20publication.f3z), [custom parts directory](https://github.com/nomurshin/ARViS_prepublication/tree/main/CAD/custom%20parts
+), and [Parts List.xls](https://github.com/nomurshin/ARViS_prepublication/blob/main/CAD/Parts%20List.xls) files respectively.
 
 # Prerequisites
 - Install Fusion360 and download the "ARVIS for publication.f3z" file.
