@@ -21,7 +21,7 @@ We've provided an overview below to help you navigate each part of the platform,
 
 ## 1. Getting familiar with the automated injection device
 - Visit the [Part List](https://github.com/nomurshin/ARViS_prepublication/wiki/Part-List) page to understand what the ARViS is built from. It requires some custom components. This repository provides everything you need to replicate these custom components including CAD data, so you can build it using a 3D printer.
-- Visit the [Assembly guide](https://github.com/nomurshin/ARViS_prepublication/wiki/Assembly-Guide) to understand how to assemble an automated injection device.
+- Visit the [Assembly Guide](https://github.com/nomurshin/ARViS_prepublication/wiki/Assembly-Guide) to understand how to assemble an automated injection device.
 
 ## 2. Getting familiar with the ARViS scripts
 - Visit the [workflow](https://github.com/nomurshin/ARViS_prepublication/wiki/Workflow) page to understand how to use it.
