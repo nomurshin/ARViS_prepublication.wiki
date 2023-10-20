@@ -1,10 +1,11 @@
 # OptimLocate.m
-
+**Function Signature**
 ```
 function target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S)
 ```
+**Description**
 
-‘OptimLocate’ is a MATLAB function crafted to identify optimal injection site positions within a predefined boundary while maintaining a specified distance between the sites. Influenced by Lloyd's algorithm, it employs geometric and clustering approaches to ascertain the optimal locations of the injection sites, ensuring they adhere to specified conditions, such as a user-defined distance from other sites and vessels.
+`OptimLocate` is a MATLAB function crafted to identify optimal injection site positions within a predefined boundary while maintaining a specified distance between the sites. Influenced by Lloyd's algorithm, it employs geometric and clustering approaches to ascertain the optimal locations of the injection sites, ensuring they adhere to specified conditions, such as a user-defined distance from other sites and vessels.
 
 **Parameters**
 - results: A structure, obtained from ‘CulcVesselDistMat.m’, that contains various results and parameters related to distances and non-vessel surfaces.
@@ -16,13 +17,16 @@ function target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S)
 **Detailed Workflow of Algorithm**
 
 1. Area Calculation:
-   - The area \ A\  of the injection range is calculated, focusing on Y, Z coordinates and using the `convhull` function.
-   - Example: A=9.09\thinsp{\mathrm{mm}}^2
-
+   - The area A of the injection range is calculated, focusing on Y, Z coordinates and using the `convhull` function.
+```
+Boundary = [   
+[~,A] = convhull(Boundary)
+> A = 9.09
+```
 2. Area per Injection Site:
    - The area per injection site B is calculated based on a user-defined distance x (in mm). A hexagonal arrangement is employed to achieve a planar closest-packing configuration, which ensures that the injection sites are uniformly distributed across the area while maintaining the specified distance between them. The hexagonal (or honeycomb) pattern is widely recognized as the most efficient packing arrangement in two-dimensional space, providing the highest density and uniformity of points, which is crucial for achieving optimal and uniform injection site placement.
-$`B=\frac{\sqrt3\times x^2}{2}\ \cdots\`$ (17)
-   - Example: If $`x=0.4\thinsp\mathrm{mm},t,en,\ \ B=0.1386\thinsp{\mathrm{mm}}^2`$
+$`B=\frac{\sqrt3\times x^2}{2}\ \cdots\ (17)'$
+   - Example: If $`x=0.4\mathrm{mm},then, B=0.1386\mathrm{mm}^2`$
 
 	Initial Number of Injection Sites $`\left(N_0\right)`$:
    - $N_0$ is determined by $N_e$, which is rounded value of the total area A divided by the area per site B to nearest integer, and adding 10.
@@ -31,7 +35,7 @@ $`B=\frac{\sqrt3\times x^2}{2}\ \cdots\`$ (17)
 
 4. Iterative Refinement:
    - Loop until conditions are satisfied:
-     - Relaxation Phase: Place \ N\  injection sites in the region at least a safety margin distance away from vessels.
+     - Relaxation Phase: Place N injection sites in the region at least a safety margin distance away from vessels.
      - Reduction Phase: Determine the responsible region for each injection site S_i by considering the pixels closest to it. The areas of each responsible region are calculated, and then the mean value of them is obtained. If the mean is less than the expected value B,
  reduce the smallest two and add one new injection site, then return to the Relaxation Phase.
 
@@ -39,15 +43,15 @@ $`B=\frac{\sqrt3\times x^2}{2}\ \cdots\`$ (17)
    - The loop results in the final positioning of the injection sites.
 
 **Additional Notes**
-- The ‘results’ parameter is obtained from ‘CulcVesselDistMat.m’, which might involve computations related to vessel distances and non-vessel surfaces, and it's vital to understand its structure and contents for effective utilization in ‘OptimLocate’.
-- To calculate the area of the responsible areas for each injection site, we used ‘VoronoiLimit’ function (Jakob Sievers, 2022) obtained from MATLAB Central File Exchange.
+- The `results` parameter is obtained from [`CulcVesselDistMat.m`](#culcvesseldistmatm), which might involve computations related to vessel distances and non-vessel surfaces, and it's vital to understand its structure and contents for effective utilization in [`OptimLocate`](#optimlocatem).
+- To calculate the area of the responsible areas for each injection site, we used `VoronoiLimit` function [(Jakob Sievers, 2022)] obtained from MATLAB Central File Exchange.
 
 **Example Usage**
 % Define parameters
 results = ...;  % Obtained from CulcVesselDistMat.m
 boundary = ...;  % Define matrix
 targetlen = 0.4;  % Example value in mm
-distlimit = 0.05;  % Example value
+distlimit = 0.06;  % Example value
 F2S = 
 
 **Execute the function**
@@ -57,7 +61,7 @@ target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S);
 
 **References**
 Jakob Sievers (2022). VoronoiLimit(varargin) 
-https://www.mathworks.com/matlabcentral/fileexchange/34428-voronoilimit-varargin, 
+[https://www.mathworks.com/matlabcentral/fileexchange/34428-voronoilimit-varargin](https://www.mathworks.com/matlabcentral/fileexchange/34428-voronoilimit-varargin), 
 MATLAB Central File Exchange. Retrieved April 5, 2022.
 
 # DeviceInit.m
