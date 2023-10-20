@@ -20,14 +20,14 @@ The ARViS platform consists of:
 We've provided an overview below to help you navigate each part of the platform, along with essential links to get you started:
 
 ## 1. Getting familiar with the automated injection device
-- Visit the [Part List](#Part List) page to understand what the ARViS is built from. It requires some custom components. This repository provides everything you need to replicate these custom components including CAD data, so you can build it using a 3D printer.
-- Visit the [Assembly guide](#Assembly guide) to understand how to assemble an automated injection device.
+- Visit the [Part List](https://github.com/nomurshin/ARViS_prepublication/wiki/Part List) page to understand what the ARViS is built from. It requires some custom components. This repository provides everything you need to replicate these custom components including CAD data, so you can build it using a 3D printer.
+- Visit the [Assembly guide](https://github.com/nomurshin/ARViS_prepublication/wiki/Assembly guide) to understand how to assemble an automated injection device.
 
 ## 2. Getting familiar with the ARViS scripts
-- [Visit the workflow page](#) to understand how to use it.
+- Visit the [workflow](https://github.com/nomurshin/ARViS_prepublication/wiki/Workflow) page to understand how to use it.
 - Visit the main scripts listed below to get familiar with each procedure.
-  * [main.m](#main.m)
-  * [TCPCalibration.m](#TCPCalibration.m)
-  * [ScanSurface.m](#ScanSurface.m)
-  * [IntegrateSurface.m](#IntegrateSurface.m)
+  * [main.m](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m)
+  * [TCPCalibration.m](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m)
+  * [ScanSurface.m](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m)
+  * [IntegrateSurface.m](https://github.com/nomurshin/ARViS_prepublication/wiki/IntegrateSurface.m)
 - Visit the [ARViS GitHub repository](https://github.com/nomurshin/ARViS_prepublication).
