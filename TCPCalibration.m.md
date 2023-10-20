@@ -40,13 +40,13 @@ This documentation seeks to shed light on the theoretical frameworks that govern
 
 ## Background
 
-**Traditional Approaches to TCP Calibration**
+### Traditional Approaches to TCP Calibration
 
 Traditionally, TCP calibration relied heavily on manual methods. This approach involved positioning the pipette tip at various angles to align with a designated mark, a process usually validated through visual inspection. While straightforward, this method is labor-intensive and often lacks the desired precision, especially for tasks requiring micron-level accuracy. 
 
 The challenges of manual alignment and the intricacies of visual inspection have underscored the need for more advanced methodologies. This is particularly evident when working with delicate, hand-made tools like the crystal pipette, which demands exceptional precision in alignment and calibration. Recognizing these challenges, researchers like Zhang et al. have ventured into developing innovative solutions, such as the binocular vision-based method.
 
-**Binocular Vision-Based Approach for TCP Calibration**
+### Binocular Vision-Based Approach for TCP Calibration
 
 Zhang et al.[1](#Reference) introduced a binocular vision-based approach to tackle the TCP calibration challenge. We have implemented their method in the subsequent sections:
 - Estimation of the 3D Coordinate of the Pipette Tip using the Binocular System
@@ -58,10 +58,10 @@ Additionally, given that our system requires significantly higher accuracy compa
 
 ## Inference of 3D Coordinate of the Pipette Tip with the Binocular System
 
-**Objective**
+### Objective
 To estimate the camera matrices $`C^L`$ and $`C^R`$ that project the 3D coordinate of the pipette tip $`\mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} X & Y & Z & 1 \end{bmatrix}^T`$ – a camera coordinate system {C} - into the 2D coordinates of the pipette tip captured by Camera L and Camera R – pixel coordinate systems {L} and {R} -  denoted as $`P_{\text{Pipette}}^L = \begin{bmatrix} x^L & y^L & 1 \end{bmatrix}^T`$ and $`P_{\text{Pipette}}^R = \begin{bmatrix} x^R & y^R & 1 \end{bmatrix}^T`$ respectively.
 
-**Formulation**
+### Formulation
 The position of the pipette tip in frame {C} is transformed into 2D coordinates viewed from Camera L and Camera R as follows,
 
 $`w^L \mathbf{P}_{\text{Pipette}}^L = \mathbf{C}^L \cdot \mathbf{P}_{\text{Pipette}}^C = \begin{bmatrix} a_x^L & 0 & c_x^L \\ 0 & a_y^L & c_y^L \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{I} | \mathbf{0} \end{bmatrix} \cdot \mathbf{P}_{\text{Pipette}}^C \cdots (2)`$
@@ -107,11 +107,11 @@ Here, we sum up the existing coordinate systems and introduce some additional on
 	{L}: the pixel coordinate system captured by the camera L.
 	{R}: the pixel coordinate system captured by the camera R.
 
-**Objective**
+### Objective
 
 The goal of this section is to estimate $`\mathbf{P}_\text{Pipette}^B`$, the coordinate of the pipette tip in frame {B} when the robot is in the initial position.
 
-**Formulation**
+### Formulation
 
 By moving the pipette within the camera's frame, we estimate $`\mathbf{P}_\text{Pipette}^B`$ from the relationship between the motion recorded by the robot for the _i_-th time and the motion estimated from the camera for the _i_-th time.
 $`\mathbf{P}_\text{Pipette}^B`$ is expressed in two different ways. The first one is, 
