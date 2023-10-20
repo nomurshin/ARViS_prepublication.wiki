@@ -10,10 +10,10 @@ Here, we describe the step-by-step workflow of ARViS. For further details about 
    Fill the glass pipette with mineral oil and attach it to the injector.
 
 4. **Calibration of cameras (Only for the first-time use)**  
-   Execute [`CameraInit.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#CameraInit.m) to measure the internal parameters of the naïve camera.
+   Execute [`CameraInit.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#camerainitm) to measure the internal parameters of the naïve camera.
 
 5. **Tool center point calibration**  
-   Execute `TCPCalibration.m` to achieve precise rotational movement. This step involves:
+   Execute [`TCPCalibration.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m) to achieve precise rotational movement. This step involves:
    - Estimation of the external parameters of the camera
    - TCP calibration algorithm
    - Compensation for mechanical error of the device
@@ -25,19 +25,19 @@ Here, we describe the step-by-step workflow of ARViS. For further details about 
    Move the mouse under the device and load the virus solution.
 
 8. **Scanning the surface of the brain**  
-   Execute `ScanSurface.m` to measure the 3D structure of the brain using a laser distance sensor and capture images of the vessel pattern.
+   Execute [`ScanSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m) to measure the 3D structure of the brain using a laser distance sensor and capture images of the vessel pattern.
 
 9. **Vessel Segmentation**  
-   Execute SA-UNet.
+   Execute [SA-UNet](https://github.com/clguo/SA-UNet).
 
 10. **Stitching**  
-   Execute Autostitch to obtain a large panorama image of the brain surface.
+   Execute [Autostitch](http://matthewalunbrown.com/autostitch/autostitch.html) to obtain a large panorama image of the brain surface.
 
 11. **Integration of the surface data**  
-   Execute `IntegrateSurface.m` to gather the 3D structure information and surface vessel pattern.
+   Execute [`IntegrateSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/IntegrateSurface.m) to gather the 3D structure information and surface vessel pattern.
 
 12. **Injection planning**  
-   Define the range of the injection using an interactive GUI. To open the interactive window, return to `main.m` and execute the “Injection planning” section. After defining the area, the software will automatically calculate the number, coordinates, and insertion angle of the injection sites.
+   Define the range of the injection using an interactive GUI. To open the interactive window, return to [`main.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m) and execute the “Injection planning” section. After defining the area, the software will automatically calculate the number, coordinates, and insertion angle of the injection sites.
 
 13. **Automated injection**
 
