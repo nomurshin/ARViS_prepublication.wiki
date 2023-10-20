@@ -7,7 +7,7 @@ This Wiki outlines the steps necessary for assembling ARViS. The project's CAD d
 - Acquire components like cameras and lenses. The parts available from Thorlabs are listed in the "partslist_thorlabs.xls" file.
 
 # Assembly Instructions
-
+![](https://github.com/nomurshin/ARViS_prepublication/blob/main/docs/img/ARViS%20full%20components.png)
 ## Step 1: Verify the CAD Model
 - Open Fusion360 and import the "ARVIS for publication v4.f3z" file. Review the CAD model to understand the structure of each component and assembly.
 
