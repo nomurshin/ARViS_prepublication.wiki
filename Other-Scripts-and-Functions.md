@@ -273,7 +273,3 @@ results = CulcVesselDistMat(mask_p, boundary, F2S)
 **Additional Notes**
 
 - The function employs GPU computation (`gpuArray`, `dsearchn`, `gather`) for efficient nearest-neighbor distance calculations. Ensure suitable GPU resources are available and configured in MATLAB.
-- Ensure that the input parameters (`mask_p`, `boundary`, `x_fig`, `tform_fig_inv`, `F_camera`) are accurately defined and preprocessed as per the application requirements to ensure valid and meaningful output.
-- Ensure relevant toolboxes and dependencies (e.g., Image Processing Toolbox, Parallel Computing Toolbox) are installed and configured in your MATLAB environment.
-- Validate the results, especially the distance matrices, to ensure they reflect accurate spatial relationships in the context of the provided input data.
-
