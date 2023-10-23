@@ -5,7 +5,7 @@ This Wiki outlines the steps necessary for assembling ARViS. The project's CAD d
 # Prerequisites
 - Install Fusion360 and download the "ARVIS for publication.f3z" file.
 - Manufacture the custom parts located in the /CAD/custom parts directory using machining processes. All custom parts are made from standard grade aluminum material (A5052). Utilization of Rapid prototyping services like [Protolabs](https://www.protolabs.com/) is suitable. Standard precision is sufficient.
-- Acquire components like cameras and lenses. The parts available from Thorlabs are listed in the "partslist_thorlabs.xls" file.
+- Acquire components like cameras and lenses. The parts are listed in the "Parts List.xls" file.
 
 # Assembly Instructions
 ![](https://github.com/nomurshin/ARViS_prepublication/blob/main/docs/img/ARViS%20full%20components.png)
