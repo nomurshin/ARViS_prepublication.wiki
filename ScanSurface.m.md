@@ -79,6 +79,7 @@ Utilizing the 3D interpolation model developed in the previous step, photos are 
 The Y-axis corresponds to the ML (Medio-Lateral) axis.
 The Z-axis inversely corresponds to the AP (Anterior-Posterior) axis in mice.
 The coordinates and data acquisition points can be modified by altering the `initgrid_for_mice.mat` file.
+Size of captured image is $`4024\times3036`$ pixels ($`14.88\times11.24 mm^2`$). 
 
 ## 5.	Crop Image Data for SA-UNet
 - After capturing the brain surface vascular patterns, the script proceeds to prepare the images for processing through the SA U-Net. The pipette is repositioned to its initial location, and a photograph of its tip is taken. Subsequently, the coordinates of the pipette tip within the image are identified. All the images captured in step 5 are cropped into a squared area centered on this point in dimensions of $`1024\times1024`$ pixels for mice and $`1536\times1536`$ pixels for marmosets, ensuring the center of each image aligns with the coordinate on the 3D stereo data at the time of capture.
