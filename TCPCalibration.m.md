@@ -1,12 +1,35 @@
-`TCPCalibration.m` facilitates the calibration of the Tool Center Point (TCP) within a robotic system, crucial for enhancing control in rotational operations. It achieves this by detecting pipette tip movements through video input or captured images, and aligning it with a designated pivot point.
+`TCPCalibration.m` calibrates the Tool Center Point (TCP) in a robotic system, essential for precise rotational control. It detects pipette tip movements from video and aligns them with a specified pivot point.
 
 # Usage
-1.	Set up for cameras:
+## Section 1: Set up for cameras
+```
+%% Set up for cameras: Just execute this section.
+
+%%%%%%%% Create the webcam object %%%%%%%%
+% Please check if the parameters are correct
+% for the camera in your environment.
+
+cam = videoinput('gentl', 2, 'Mono8');
+cam2 = videoinput('gentl',3,'Mono8');
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+...
+```
 -	**Execute this section** to initiate the camera object and commence capturing.
 -	Ensure the pipette tip is sharply in focus in both cameras here.
-2.	Camera calibration:
+## Section 2: Camera calibration
+```
+%% Camera calibration
+% Estimate the rotation and translation between the two cameras so that 
+% we can Estimate visual coordinates {V} from the pixel coordinates of two images.
+...
+```
 -	**Execute this section** to estimate the rotation and translation between the two cameras. This step enables the estimation of 3D positioning derived from the pixel coordinates within the two images.
-3.	TCP calibration:
+## Section 3: TCP calibration
+```
+%% TCP calibration
+Device.MOV('x y z u v w',[Opos;0;0;0]);
+...
+```
 -	**Just execute this section**. It computes the pipette tip’s position and compensates for mechanical errors originating from the device.
 
 # User Input
@@ -44,14 +67,14 @@ This documentation seeks to shed light on the theoretical frameworks that govern
 
 Traditionally, TCP calibration relied heavily on manual methods. This approach involved positioning the pipette tip at various angles to align with a designated mark, a process usually validated through visual inspection. While straightforward, this method is labor-intensive and often lacks the desired precision, especially for tasks requiring micron-level accuracy. 
 
-The challenges of manual alignment and the intricacies of visual inspection have underscored the need for more advanced methodologies. This is particularly evident when working with delicate, hand-made tools like the crystal pipette, which demands exceptional precision in alignment and calibration. Recognizing these challenges, researchers like Zhang et al. have ventured into developing innovative solutions, such as the binocular vision-based method.
+The challenges of manual alignment and the intricacies of visual inspection have underscored the need for more advanced methodologies. This is particularly evident when working with delicate, hand-made tools like the crystal pipette, which demands exceptional precision in alignment and calibration. Recognizing these challenges, researchers like Zhang et al.[1](#Reference) have ventured into developing innovative solutions, such as the binocular vision-based method.
 
 ### Binocular Vision-Based Approach for TCP Calibration
 
 Zhang et al.[1](#Reference) introduced a binocular vision-based approach to tackle the TCP calibration challenge. We have implemented their method in the subsequent sections:
-- Estimation of the 3D Coordinate of the Pipette Tip using the Binocular System
-- Camera Calibration
-- Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System
+- [Estimation of the 3D Coordinate of the Pipette Tip using the Binocular System](#estimation-of-the-3d-coordinate-of-the-pipette-tip-using-the-binocular-system)
+- [Camera Calibration](#camera-calibration)
+- [Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System](#transformation-of-the-3d-pipette-tip-coordinate-to-the-effector-coordinate-system)
 
 Additionally, given that our system requires significantly higher accuracy compared to their experimental setup, we had to address certain mechanical errors not covered in their research. These are elaborated upon in the "Compensation of Errors in TCP Calibration" section.
 
