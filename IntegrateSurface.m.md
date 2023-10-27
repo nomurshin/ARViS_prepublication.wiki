@@ -29,7 +29,7 @@ PointsOnImage = S2F(Points3D)
 # Detailed Explanation
 
 ## Import Results from SA-UNet
-   - The script begins by importing the results from the SA-UNet, which contain segmented vascular patterns vital for subsequent steps, ensuring that accurate and detailed visual data is available for integration.
+   - The script begins by importing the results from the SA-UNet, which contain segmented vascular patterns vital for subsequent steps.
 
 ## Calculating the Mapping Between Post-Stitch Vascular Segmentation Image and 3D Stereoscopic Data
    For the "image acquisition points" taken when photographing the brain's surface with a camera, there are two distinct representations: in 3D data form and on the stitched image. The objective is to establish a conversion between these two representations.
