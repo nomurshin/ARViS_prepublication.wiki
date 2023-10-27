@@ -3,7 +3,7 @@
 # Usage
 Just run this script!
 > [!IMPORTANT]
-> BEFORE executing this script, you should run Autostitch.exe and stitch all images under `images/{date of execution}/masks` directory. The default file name to import as a stitched result is pano.jpg.
+> Before running this script, ensure you've executed Autostitch.exe and stitch all images located in  `images/{date of execution}/masks` directory. By default, this script expects the stitched result to be named `pano.jpg`.
 
 # Input
 
