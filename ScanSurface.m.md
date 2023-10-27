@@ -2,7 +2,7 @@ The `ScanSurface.m` script is devised to scan the three-dimensional surface of t
 
 # Usage
 
-## Section 1. Register Laser and Pipette Tip Coordinates
+## Section 1: Register Laser and Pipette Tip Coordinates
 ```
 %% Registration Step 1. Register Laser and Pipette Tip Coordinates 
 Device.KEN('zero');
@@ -13,7 +13,7 @@ Device.KEN('zero');
 > [!IMPORTANT]
 > Before moving on the next section, retract the pipette tip using linear actuator not to disturb the following steps.
 
-## Section 2. Measure Brain Surface with Laser
+## Section 2: Measure Brain Surface with Laser
 ```
 %% Registration Step2. Measure Brain Surface with Laser 
 Device.KEN('zero');
@@ -22,7 +22,7 @@ Device.KEN('zero');
 - Move laser point to the surface just below the bregma manually.
 - Execute this section to scan the brain surface.
 
-## Section 3. Interpolate Brain Surface
+## Section 3: Interpolate Brain Surface
 ```
 %% MARMOSET VER. Interpolate Brain Surface
 [xData, yData, zData] = prepareSurfaceData( surf_L(:,2), surf_L(:,3), surf_L(:,1) );
@@ -38,7 +38,7 @@ end
   - MOUSE: Execute `MOUSE VER.` section.
   - MARMOSET: Execute `MARMOSET VER.` Section.
 
-## Section 4. Capture Vascular Patterns on the Brain Surface
+## Section 4: Capture Vascular Patterns on the Brain Surface
 ```
 %% Capture Vascular Patterns on the Brain Surface
 Device.KEN('BREGMA_L');
@@ -49,7 +49,7 @@ Device.KEN('BREGMA_L');
 > [!IMPORTANT]
 > Before moving on the next section, the pipette tip should be returned to the original position.
 
-## Section 5. Crop Image Data for SA-UNet
+## Section 5: Crop Image Data for SA-UNet
 ```
 %% Crop Image Data for SA-UNet
 vidimage = getsnapshot(vid);
@@ -79,14 +79,14 @@ vidimage = getsnapshot(vid);
 
 # Detailed Explanation
 
-## Section 1. Register Laser and Pipette Tip Coordinates
+## Section 1: Register Laser and Pipette Tip Coordinates
 - A hollow metal rod is used as a reference point. First, the glass pipette tip is manually moved to the central position of the metal rod, and its coordinates are recorded. Subsequently, upon executing this section, the robot automatically moves the laser's measurement point near the reference point and initiates a protocol to search for the central position of the metal rod. By aligning the coordinates of the glass pipette tip when it's positioned at the reference point with the coordinates of the reference point measured by the laser, a coordinate transformation between the glass pipette tip and the laser's measurement point is obtained.
 
-## Section 2. Measure Brain Surface with Laser
+## Section 2: Measure Brain Surface with Laser
 - Users should record the vascular pattern below the Bregma during craniotomy, since the laser point should be guided below the Bregma manually. Although this step is essential for correlating the AP-ML coordinate in mice with the 3D structure data recorded by the laser, it does not impact the accuracy of injection. Thus, if a precise AP-ML specification is not required, approximation is acceptable. Afterward, since the pipette could obstruct subsequent steps, it's moved upward using an electric actuator.
-- A region of ±5 mm × ±4.5mm (AP axis×ML axis) centered on the Bregma is scanned. The measured points are distributed in 0.2 mm spacing along AP axis and 0.13 mm along the ML axis. 
+- A region of ±5 mm × ±4.5 mm (AP axis×ML axis) centered on the Bregma is scanned. The measured points are distributed in 0.2 mm spacing along AP axis and 0.13 mm along the ML axis. 
 
-## Section 3. Interpolate Brain Surface
+## Section 3: Interpolate Brain Surface
 - The system uses different strategies for marmosets and mice when interpolating the brain surface. For marmosets, it estimates parameters of a quadratic surface using robust least squares and utilizes the `scatteredInterpolant` function. For mice, it fits 3D template data from the Allen Mouse Brain Atlas CCFv3 to laser-measured data using an Affine transformation.
 
 ### For Marmosets
@@ -102,7 +102,7 @@ $`Z = P_{00} + P_{10}X + P_{01}Y + P_{11}XY + P_{20}X^2 + P_{02}Y^2 + P_{21}X^2Y
 3. Steps 1 and 2 are repeated to estimate the Affine transformation parameters that minimize the DP error. 
 4. The three-dimensional interpolation model is computed based on the transformed 3D template data using the `scatteredInterpolant` function.
 
-## Section 4. Capture Vascular Patterns on the Brain Surface
+## Section 4: Capture Vascular Patterns on the Brain Surface
 - Utilizing the 3D interpolation model developed in the previous step, photos are captured while maintaining a constant distance between the brain surface and the camera. Image acquisition points are predefined where:
 
  ![CameraCapturePos_YZ](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/9886ab1e-0148-439a-bda0-505123f374cc)
@@ -112,7 +112,7 @@ $`Z = P_{00} + P_{10}X + P_{01}Y + P_{11}XY + P_{20}X^2 + P_{02}Y^2 + P_{21}X^2Y
 - The coordinates and data acquisition points can be modified by altering the `initgrid_for_mice.mat` file.
 - Size of captured image is $`4024\times3036`$ pixels ($`14.88\times11.24\,mm^2`$). 
 
-## Section 5. Crop Image Data for SA-UNet
+## Section 5: Crop Image Data for SA-UNet
 - After capturing the vascular patterns on the brain surface, the script prepares the images for processing via the SA U-Net. The pipette is returned to its starting position, and a photo of its tip is taken to identify its coordinates within the image. Images from section 5 are then cropped into a square centered on this point: $`1024\times1024`$ pixels for mice and $`1536\times1536`$ pixels for marmosets. This ensures that each image's center aligns with the 3D stereo data coordinate from the time of capture.
 
 - These cropped images, stored in the 'u-net' directory, have a field of view of $`3.8\times3.8\,mm^2`$ for mice and  $`5.7\times5.7\,mm^2`$ for marmosets. With their optimized dimensions and resolution, they are primed for detailed blood vessel segmentation through the SA U-Net using the neural network.
