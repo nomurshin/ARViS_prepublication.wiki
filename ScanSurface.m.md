@@ -2,7 +2,7 @@ The `ScanSurface.m` script is devised to scan the three-dimensional surface of t
 
 # Usage
 
-## Section 1. Register Laser and Pipette Tip Coordinates
+## **Section 1**. Register Laser and Pipette Tip Coordinates
 ```
 %% Registration Step 1. Register Laser and Pipette Tip Coordinates 
 Device.KEN('zero');
