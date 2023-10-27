@@ -2,7 +2,7 @@ The `main.m` script provides a systematic procedure to facilitate automated inje
 
 # Usage
 
-The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially on MATLAB. 
+The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially on MATLAB. If you're uncertain about executing sections in MATLAB, please refer to the [official documentation](https://jp.mathworks.com/help/matlab/matlab_prog/create-and-run-sections.html?lang=en).
 
 ## 1. Device Initialization and Data I/O Process
 - Just execute this section to connect to and initialize the robotic device.
