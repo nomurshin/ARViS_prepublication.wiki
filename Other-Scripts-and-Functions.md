@@ -25,7 +25,8 @@ Boundary = [[0.4,2.9];[2.5,3.5];[2.5,-0.6];[1.3,-2.3];[0.3,-2.4];[1.5,4.0]]; % S
 ```
 2. Area per Injection Site:
    - The area per injection site B is calculated based on a user-defined distance x (in mm). A hexagonal arrangement is employed to achieve a planar closest-packing configuration, which ensures that the injection sites are uniformly distributed across the area while maintaining the specified distance between them. The hexagonal (or honeycomb) pattern is widely recognized as the most efficient packing arrangement in two-dimensional space, providing the highest density and uniformity of points, which is crucial for achieving optimal and uniform injection site placement.
-$`B=\frac{\sqrt3\times x^2}{2}\ \cdots\ (17)'$
+
+$`B=\frac{\sqrt3\times x^2}{2}\ \cdots\ (17)`$
 ```
 x = 0.4; % Sample data (units: mm)
 B = sqrt(3)*x^2/2;
@@ -74,7 +75,7 @@ function C887 = DeviceInit(connection, comPort, baudRate, ip, port)
 
 **Description**
 
-‘DeviceInit’ is a MATLAB function designed to initialize and establish a connection to a robotic device, utilizing the PI MATLAB Driver GCS2. This script ensures the availability and proper path setup of the driver, connects to the C887 controller via user-defined or default connection settings, and performs initial configurations and referencing of the device's stage. 
+`DeviceInit.m` is a MATLAB function designed to initialize and establish a connection to a robotic device, utilizing the PI MATLAB Driver GCS2. This script ensures the availability and proper path setup of the driver, connects to the C887 controller via user-defined or default connection settings, and performs initial configurations and referencing of the device's stage. 
 
 **Detailed Workflow**
 
@@ -110,7 +111,7 @@ function C887 = DeviceInit(connection, comPort, baudRate, ip, port)
 ```
 C887 = DeviceInit(connection, comPort, baudRate, ip, port);
 ```
-Parameters are optional and if not provided, default values will be utilized.
+
 
 **Additional Notes**
 
@@ -134,7 +135,7 @@ C887 = DeviceInit('RS232', 2, 9600);
 device = DeviceWrapper(deviceInstance);
 ```
 
-`DeviceWrapper` is a MATLAB class designed to simplify the interaction with and control of a robotic device, encapsulating the details of the robot device and providing a streamlined interface for users. This abstraction facilitates easy switching between different devices, minimizing code adjustments. The class encapsulates an instance of the robot device (defined in "DeviceInit.m") and exposes various methods for common tasks like moving the device, setting/querying positions, setting limits, and awaiting motion completion.
+`DeviceWrapper.m` is a MATLAB class designed to simplify the interaction with and control of a robotic device, encapsulating the details of the robot device and providing a streamlined interface for users. This abstraction facilitates easy switching between different devices, minimizing code adjustments. The class encapsulates an instance of the robot device (defined in "DeviceInit.m") and exposes various methods for common tasks like moving the device, setting/querying positions, setting limits, and awaiting motion completion.
 
 **Properties**
 - `device`: An instance of the robotic device to be wrapped and controlled using this class.
