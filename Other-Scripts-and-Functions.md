@@ -200,11 +200,28 @@ This script, `CameraInit.m`, facilitates the calibration of cameras by utilizing
 **Usage**
 
 1. **Device and Camera Setup:**
-	Just execute this section to initialize the robotic device and set up the cameras.
-	Note: Ensure that the robotic device is properly set up and aligned before executing the script.	
+```
+%% Device and Camera setup
+% Execute this section to establish the connection to the device,
+% create camera objects, and start capturing video to focus on the pipette
+% tip manually.
+C887 = DeviceInit();
+Device = DeviceWrapper(C887);
+...
+```
+Just execute this section to initialize the robotic device and set up the cameras.
+> [!IMPORTANT]
+> Before running the script, make sure the robotic device is correctly configured and initialized.	
 
 2. **Camera Calibration:**
-	Just execute this section to maneuver the pipette in a grid pattern and perform the camera calibration.
+```
+%% Move needle as grid pattern for camera calibration
+% Change "cam" variable to "cam2" if you want to calibrate the other
+% camera.
+cam_for_calb = cam;
+...
+```
+Just execute this section to maneuver the pipette in a grid pattern and perform the camera calibration.
 
 **User Input**
 
@@ -231,7 +248,7 @@ This script, `CameraInit.m`, facilitates the calibration of cameras by utilizing
 3. **Camera Parameter Estimation:**
 	A correspondence between the real-world points (robot coordinates) and image points (captured pipette tip positions) is established. Intrinsic parameters of the camera are saved as mat file.
 	Intrinsic Parameters: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the “estimateCameraParameters” function in Matlab's Computer Vision Toolbox.
-	The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute ‘CameraInit.m’ script to calibrate the internal parameters.
+	The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. 
 
 
 # CulcVesselDistMat.m
@@ -247,7 +264,7 @@ results = CulcVesselDistMat(mask_p, boundary, F2S)
 **Parameters**
 
 - `mask_p`: Binary image mask representing the presence (1) or absence (0) of vascular structures in the image.
-- `boundary`: A set of coordinates delineating the boundaries which segregate regions of interest in the image.
+- `boundary`: A N x 2 matrix defining the boundary within which the injection sites are to be placed.
 - `F2S`: Function object to convert the coordinates on the stitched image to those on 3D surface point clouds.
 
 **Output**
@@ -274,4 +291,4 @@ results = CulcVesselDistMat(mask_p, boundary, F2S)
 
 **Additional Notes**
 
-- The function employs GPU computation (`gpuArray`, `dsearchn`, `gather`) for efficient nearest-neighbor distance calculations. Ensure suitable GPU resources are available and configured in MATLAB.
+- The function employs GPU computation (`gpuArray`, `dsearchn`, `gather`) for efficient nearest-neighbor distance calculations. Ensure suitable GPU resources are available and configured in MATLAB. Please refer to the [official documentation](https://jp.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html?lang=en) for further information.
