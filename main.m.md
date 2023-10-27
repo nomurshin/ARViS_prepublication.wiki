@@ -1,10 +1,16 @@
-The `main.m` script provides a systematic procedure to facilitate automated injections using a robotic device. The script encompasses several vital steps: initializing the device, managing data I/O, planning the injection procedure (including site selection, placement, and order determination), and controlling the injector. Safety, optimization, and manual intervention (if needed) are incorporated within the steps to ensure precise and reliable injections.
+`main.m` script provides a systematic procedure to facilitate automated injections using a robotic device. The script encompasses several vital steps: initializing the device, managing data I/O, planning the injection procedure (including site selection, placement, and order determination), and controlling the injector. Safety, optimization, and manual intervention (if needed) are incorporated within the steps to ensure precise and reliable injections.
 
 # Usage
 
 The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially on MATLAB. If you're uncertain about executing sections in MATLAB, please refer to the [official documentation](https://jp.mathworks.com/help/matlab/matlab_prog/create-and-run-sections.html?lang=en).
 
 ## 1. Device Initialization and Data I/O Process
+```
+%% Device Initialization and Data I/O Process
+C887 = DeviceInit();
+Device = DeviceWrapper(C887);
+...
+```
 - Just execute this section to connect to and initialize the robotic device.
 - Subsequently, necessary parameters and data are imported, and directories for saving results are established.
 > [!NOTE]
@@ -17,19 +23,64 @@ The execution procedure for each step is described in this script. Just follow t
 
 ## 3. Injection Planning
 This section is separated into three parts:
-A. Define the arrangement parameters and adjust the injection site area.
+
+**A. Define the arrangement parameters and adjust the injection site area.**
+```
+%% Injection Planning Part A
+% In this step, the system automatically selects injection sites where the risk of bleeding is minimized.
+% The normal surface vectors are computed to insert the needle vertically to the surface.
+% This orientation preserves the main vessels, as they are oriented perpendicular to the surface.
+
+%%%%%%%%% Parameters for injection plannning %%%%%%%%%%%%%%
+
+targetlen = 0.4; % Distance between injection sites(mm)
+distlimit = 0.065; % Safe margin from the vessels(mm)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+...
+```
    - In the initial section, you will define two parameters: the distance between injection sites and the safety margin from the vessels. 
    - After that, execute this section to launch an interactive figure, allowing you to adjust the region for multiple injections by dragging and dropping the boundary vertices.
-B. Arrange the injection sites.
+
+**B. Arrange the injection sites.**
+```
+%% Injection Planning Part B
+% Calculate the distance between vessels and non-vessels.
+result = CulcVesselDistMat(mask_p,boundary,F2S);
+...
+```
    - Just execute this section to arrange optimal placement of injection sites.
    - After calculation, it launches an interactive figure to validate and manually modify the arrangement.
-C. Calculate the insertion angles and ordering.
+
+**C. Calculate the insertion angles and ordering.**
+```
+%% Injection Planning Part C
+% Renumbering injection sites,and save estimated surface & injection sites.
+...
+```
    - Just execute this section to determine the order and angle of the injections.
 
 ## 4. Injector Control
-- You should check the following BEFORE executing.
-  - Parameters for injection
-  - Change Nanoject to INJECT mode.
+```
+%% Injection !!Change NANOJECT to INJECT mode!! 
+% Execution step
+% In this step, the parameters for the needle insertion are adjusted.
+% The parameters include the speed and depth of insertion, which are defined through Nanoject III.
+% The time required to change the position and angle of the injection is only about 20 seconds.
+
+%%%%%Parameters for injection%%%%%%%
+injdepth = 0.3;
+vol = 30;
+rate = 5;
+delay = 5;
+repeat = 1;
+startId = 1;
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+...
+```
+- Before executing, ensure you've done the following:
+  - Checked and set the parameters for injection
+  - Switched Nanoject to the **INJECT** mode.
 - Execute the section to start automated injection.
 > [!NOTE]
 > A cancel button is displayed, allowing for the interruption of movement as needed.
