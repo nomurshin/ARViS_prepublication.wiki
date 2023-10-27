@@ -4,7 +4,7 @@
 
 The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially on MATLAB. If you're uncertain about executing sections in MATLAB, please refer to the [official documentation](https://jp.mathworks.com/help/matlab/matlab_prog/create-and-run-sections.html?lang=en).
 
-## 1. Device Initialization and Data I/O Process
+## Section 1: Device Initialization and Data I/O Process
 ```
 %% Device Initialization and Data I/O Process
 C887 = DeviceInit();
@@ -16,12 +16,12 @@ Device = DeviceWrapper(C887);
 > [!NOTE]
 > **Please be sure to turn on the device before executing this section**. When the connection to the device is not established for some reason, it raises error message: `Connection to the device is not established.`
 
-## 2. Execution of Other Scripts
+## Section 2: Execution of Other Scripts
 - Follow the comments on the script and run other scripts sequentially (e.g., [`TCPCalibration.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m), [`ScanSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m), and [`IntegrateSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/IntegrateSurface.m)).
 > [!IMPORTANT]
 > All the scripts above should be executed in the same workspace as `main.m`.
 
-## 3. Injection Planning
+## Section 3: Injection Planning
 This section is separated into three parts:
 
 **A. Define the arrangement parameters and adjust the injection site area.**
@@ -60,7 +60,7 @@ result = CulcVesselDistMat(mask_p,boundary,F2S);
 ```
    - Just execute this section to determine the order and angle of the injections.
 
-## 4. Injector Control
+## Section 4: Injector Control
 ```
 %% Injection !!Change NANOJECT to INJECT mode!! 
 % Execution step
@@ -97,7 +97,7 @@ startId = 1;
 
 # Detailed Explanation
 
-## 1. Device Initialization
+## 1: Device Initialization
 - [`DeviceInit`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#deviceinitm): Establishes a connection between MATLAB and the robot (default is Hexapod, but customizable). Then, it initializes the device movement.
 - [`DeviceWrapper`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#devicewrapperm): Generates an instance of the device to enable control and interaction via various methods.
 > [!NOTE]
