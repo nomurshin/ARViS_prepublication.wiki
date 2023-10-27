@@ -1,4 +1,4 @@
-`IntegrateSurface.m` is a script that integrates the results from SA-UNet and computes the mapping between post-stitch vascular segmentation images and 3D stereoscopic data. It involves careful calculation and mapping processes to ensure that the visual data from images and the quantitative data from 3D stereoscopic measurements are accurately aligned and integrated.
+`IntegrateSurface.m` is a script that integrates the results from SA-UNet and computes the mapping between a post-stitch vascular segmentation image and 3D stereoscopic data. It involves careful calculation and mapping processes to ensure that the visual data from images and the quantitative data from 3D stereoscopic measurements are accurately aligned and integrated.
 
 # Usage
 Just run this script!
