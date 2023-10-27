@@ -32,7 +32,7 @@ PointsOnImage = S2F(Points3D)
    - The script begins by importing the results from the SA-UNet, which contain segmented vascular patterns vital for subsequent steps.
 
 ## Mapping Post-Stitch Vascular Image to 3D Stereoscopic Data
-   For the "image acquisition points" taken when photographing the brain's surface with a camera, there are two distinct representations: in 3D data form and on the stitched image. The objective is to establish a conversion between these two representations.
+   For the "image acquisition points" (refer to [ScanSurface.m](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m#4-capture-vascular-patterns-on-the-brain-surface) for more details)  taken when photographing the brain's surface with a camera, there are two distinct representations: in 3D data form and on the stitched image. The objective is to establish a conversion between these two representations.
 
 1. Virtually adjust the 3D data by rotating it to align with the camera's perspective.
 2. Project the image acquisition points onto the YZ plane, translating them to their appearance on the camera's focal plane.
