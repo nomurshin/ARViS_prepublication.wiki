@@ -36,6 +36,6 @@ PointsOnImage = S2F(Points3D)
 
 1. Virtually adjust the 3D data by rotating it to align with the camera's perspective.
 2. Project the image acquisition points onto the YZ plane, translating them to their appearance on the camera's focal plane.
-3. Apply a local weighted average transformation—a specific kind of linear geometric transformation—to minimize the distance between the transformed image acquisition points and their corresponding points on the stitched image.
+3. Apply a local weighted average transformation—a kind of linear geometric transformation—to minimize the distance between the transformed image acquisition points and their corresponding points on the stitched image.
 4. Calculate the cumulative distance between the corresponding coordinate pairs as an error metric.
 5. Continuously refine the geometric transformation parameters of the 3D data used in step 1 to reduce the error and iterate through steps 1 to 4.
