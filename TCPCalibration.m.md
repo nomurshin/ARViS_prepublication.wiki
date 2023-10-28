@@ -214,7 +214,7 @@ T^2 & \text{if } e^2 \geq T^2
 
 with a threshold ($`T=0.015`$) is evaluated.
   
-- Step 5:**Iteration and Adoption** Steps 1 to 4 are repeated, adopting($`\hat{\mathbf{R}_C^B}`$) that minimizes the cost function (14).
+- Step 5: **Iteration and Adoption** Steps 1 to 4 are repeated, adopting($`\hat{\mathbf{R}_C^B}`$) that minimizes the cost function (14).
 
 ### Compensation of Error with Rotation
 
