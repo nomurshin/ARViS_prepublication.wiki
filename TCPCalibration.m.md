@@ -102,9 +102,9 @@ Our objective is to estimate the camera matrices $`C^L`$ and $`C^R`$ that projec
 ### Formulation
 The position of the pipette tip in frame {C} is transformed into 2D coordinates viewed from Camera L and Camera R as follows,
 
-$`w^L \mathbf{P}_{{Pipette}}^L = \mathbf{C}^L \cdot \mathbf{P}_{{Pipette}}^C = \begin{bmatrix} a_x^L & 0 & c_x^L \\ 0 & a_y^L & c_y^L \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{I} | \mathbf{0} \end{bmatrix} \cdot \mathbf{P}_{{Pipette}}^C \cdots (4)`$
+$`w^L \mathbf{P}_{Pipette}^L = \mathbf{C}^L \cdot \mathbf{P}_{{Pipette}}^C = \begin{bmatrix} a_x^L & 0 & c_x^L \\ 0 & a_y^L & c_y^L \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{I} | \mathbf{0} \end{bmatrix} \cdot \mathbf{P}_{Pipette}^C \cdots (4)`$
 
-$`w^R \mathbf{P}_{{Pipette}}^R = \mathbf{C}^R \cdot \mathbf{P}_{{Pipette}}^C = \begin{bmatrix} a_x^R & 0 & c_x^R \\ 0 & a_y^R & c_y^R \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{R} | \mathbf{t} \end{bmatrix} \cdot \mathbf{P}_{{Pipette}}^C \cdots (5)`$
+$`w^R \mathbf{P}_{Pipette}^R = \mathbf{C}^R \cdot \mathbf{P}_{Pipette}^C = \begin{bmatrix} a_x^R & 0 & c_x^R \\ 0 & a_y^R & c_y^R \\ 0 & 0 & 1 \end{bmatrix} \cdot \begin{bmatrix} \mathbf{R} | \mathbf{t} \end{bmatrix} \cdot \mathbf{P}_{Pipette}^C \cdots (5)`$
 
 where 
 
@@ -122,13 +122,13 @@ Camera calibration involves estimating both intrinsic parameters (unique to each
 - **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the `estimateCameraParameters` function in Matlab's Computer Vision Toolbox.
 The intrinsic parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute `CameraInit.m` script to calibrate the intrinsic parameters.
 
-- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{{Pipette}\text{(i)}}^{L}`$ and the other from Camera R $`\mathbf{P}_{{Pipette}\text{(i)}}^{R}`$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
+- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{Pipette(i)}^{L}`$ and the other from Camera R $`\mathbf{P}_{Pipette(i)}^{R}`$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
 $`\begin{pmatrix}
-\mathbf{P}_{{Pipette}\text{(i)}}^{L}\\
+\mathbf{P}_{Pipette(i)}^{L}\\
 1
 \end{pmatrix}^T \cdot \mathbf{E} \cdot 
 \begin{pmatrix}
-\mathbf{P}_{{Pipette}\text{(i)}}^{R}\\
+\mathbf{P}_{Pipette(i)}^{R}\\
 1
 \end{pmatrix} = 0\quad(i = 0,1,2,\dots,n) \cdots (8)`$
 
@@ -164,7 +164,7 @@ $`\mathbf{P}_{Pipette}^B = \mathbf{R}_{E(i)}^B \cdot \mathbf{P}_{Pipette}^E + \m
 where $`\mathbf{P}_{Pipette}^B`$ and $`\mathbf{P}_{Pipette}^E`$ are $`3\times1`$ vectors in this section, and $`\mathbf{t}_{E(i)}^B`$ and $`\mathbf{R}_{E(i)}^B`$ are the translation and rotation of the effector in the frame {B} after _i_-th movement.
 
 ![アセット 8](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/e4562e3b-71e3-4b1c-8ae0-e082eb55fbc8)
-![アセット 9](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/345b3264-d6b4-43d7-ab61-b6853bd97dbd)
+![アセット 10](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/3e8ca092-f512-4027-9372-317690752cf1)
 
  $`\mathbf{P}_{Pipette}^E`$ is the only unknown variable to calculate $`\mathbf{P}_{Pipette}^B`$ in equation (9), so we aimed to calculate $`\mathbf{P}_{Pipette}^E`$ below. The latter expression using the camera system coordinate {C} is,
 
@@ -172,7 +172,7 @@ $`\mathbf{P}_{Pipette}^B = \mathbf{R}_C^B \cdot \mathbf{P}_{Pipette(i)}^C + \mat
 
 where $`\mathbf{R}_C^B`$ and $`\mathbf{t}_C^B`$ are the rotation and translation of the camera system in the frame {B} respectively, which are unknown here. $`\mathbf{P}_{Pipette(i)}^C`$ is the position of the pipette tip in frame {C} after _i_-th movement. By solving Equations (9) and (10) simultaneously, the following equation is obtained:
 
-$`\mathbf{R}_C^B \cdot \mathbf{P}_\text{Pipette(i)}^C + \mathbf{t}_{C}^B = \mathbf{R}_{Ei}^B \cdot \mathbf{P}_{Pipette}^E + \mathbf{t}_{Ei}^B \quad(i = 0,1,2,\dots,n). \cdots (11)`$
+$`\mathbf{R}_C^B \cdot \mathbf{P}_\text{Pipette(i)}^C + \mathbf{t}_{C}^B = \mathbf{R}_{E(i)}^B \cdot \mathbf{P}_{Pipette}^E + \mathbf{t}_{E(i)}^B \quad(i = 0,1,2,\dots,n). \cdots (11)`$
 
 It is impossible to obtain $`\mathbf{P}_{Pipette}^E`$ directly, but by subtracting equation (11) when $`i=0`$ from the equation (11) after _i_-th movement while keeping a fixed rotation of the end effector, equation (12) can be obtained, since $`\mathbf{R}_E^B`$: the rotation of the effector in frame {B}, $`\mathbf{R}_C^B`$, $`\mathbf{t}_C^B`$, and $`\mathbf{P}_{Pipette}^E`$ are constant.
 
