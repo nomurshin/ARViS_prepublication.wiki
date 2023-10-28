@@ -140,19 +140,19 @@ Next, the `relativeCameraPose` function calculates the relative rotation and tra
 After determining the 3D coordinates of the pipette tip in the camera system coordinates {C}, the transformation vector from the pipette tip to the effector coordinate (the stage of the hexapod) is calculated. 
 Here, we sum up the existing coordinate systems and introduce some additional ones to formulate the calculation.
 
-- {B}: the base or absolute coordinate system of the robot.
-- {E}: the coordinate system relative to the stage of the hexapod, centered at the pivot point (the effector of the robot). 
-- {C}: the camera coordinate system estimated by the binocular system.
-- {L}: the pixel coordinate system captured by the camera L.
-- {R}: the pixel coordinate system captured by the camera R.
+- {B}: Absolute coordinate system of the robot (Base coordinate system).
+- {E}: Relative coordinate system to the stage of the hexapod, centered at the pivot point (the effector of the robot). 
+- {C}: Camera coordinate system estimated by the binocular system.
+- {L}: Pixel coordinate system captured by the camera L.
+- {R}: Pixel coordinate system captured by the camera R.
 
 ![アセット 7](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/7147554e-002a-48a2-a5fd-530b8a2475d7)
 
-Importantly, the pivot point (the origin of the effector coordinate) can be set different coordinate, so if the exact coordinate of the pipette tip is revealed, accurate rotation around the tip would be achieved. Therefore, the objective here is like below. 
+The pivot point, which is the origin of the {E} coordinate, can be set to different coordinates. Accurate rotation around the pipette tip becomes achievable when its exact coordinate is identified.
 
 ### Objective
 
-The goal of this section is to estimate $`\mathbf{P}_{Pipette}^E`$, the vector from the origin of coordinate {E} to the pipette tip, which is invariant while the coordinate {E} is fixed to the stage.
+The goal of this section is to estimate $`\mathbf{P}_{Pipette}^E`$, the vector from the origin of {E} to the pipette tip. This vector remains invariant as long as the origin of {E} maintains the same position relative to the hexapod stage.
 
 ### Formulation
 
