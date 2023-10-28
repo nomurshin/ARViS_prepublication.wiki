@@ -193,10 +193,10 @@ Ensuring accuracy in the Tool Center Point (TCP) calibration and associated proc
 
 Ensuring accuracy in positioning requires addressing errors derived from pipette detection on captured images and camera calibration, affecting the estimation of $`\mathbf{R}_C^B`$ in equation (11). The M-estimator Sample Consensus (MSAC) Algorithm was implemented to navigate through these errors, following a five-step process:
 
-- Step 1 **Random Sampling**: Nine samples were chosen from all measured samples (200), considering the stability of the estimation, as at least three pairs of translation vectors are necessary to determine $`\mathbf{R}_C^B`$.
-- Step 2 **Estimation**: $`\hat{\mathbf{R}}_C^B`$ is estimated using the samples obtained from the previous step.
-- Step 3 **Translation Vector Calculation**: The translation vector $`\hat{\mathbf{t}}_E^B`$ of the effector is estimated using $`\hat{\mathbf{R}}_C^B`$ and $`\mathbf{P}_{Pipette}^C`$.
-- Step 4 **Cost Function Evaluation**: The cost function 
+- Step 1: **Random Sampling** Nine samples were chosen from all measured samples (200), considering the stability of the estimation, as at least three pairs of translation vectors are necessary to determine $`\mathbf{R}_C^B`$.
+- Step 2: **Estimation** $`\hat{\mathbf{R}}_C^B`$ is estimated using the samples obtained from the previous step.
+- Step 3: **Translation Vector Calculation** The translation vector $`\hat{\mathbf{t}}_E^B`$ of the effector is estimated using $`\hat{\mathbf{R}}_C^B`$ and $`\mathbf{P}_{Pipette}^C`$.
+- Step 4: **Cost Function Evaluation** The cost function 
 
 $`C=\sum_{i}{\rho(e_i^2)} \cdots (14)`$
 
