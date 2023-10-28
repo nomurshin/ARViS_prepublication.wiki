@@ -5,7 +5,7 @@ function target_new = OptimLocate(results, boundary, targetlen, distlimit, F2S)
 ```
 **Description**
 
-`OptimLocate` is a MATLAB function crafted to identify optimal injection site positions within a predefined boundary while maintaining a specified distance between the sites. Influenced by Lloyd's algorithm[1](#reference), it employs geometric and clustering approaches to ascertain the optimal locations of the injection sites, ensuring they adhere to specified conditions, such as a user-defined distance from other sites and vessels.
+`OptimLocate` is a MATLAB function crafted to identify optimal injection site positions within a predefined boundary while maintaining a specified distance between the sites. Influenced by Lloyd's algorithm (Lloyd, 1982), it employs geometric and clustering approaches to ascertain the optimal locations of the injection sites, ensuring they adhere to specified conditions, such as a user-defined distance from other sites and vessels.
 
 **Parameters**
 - results: A structure, obtained from ‘CulcVesselDistMat.m’, that contains various results and parameters related to distances and non-vessel surfaces.
@@ -51,7 +51,7 @@ N0 = Ne+10;
 
 **Additional Notes**
 - The `results` parameter is obtained from [`CulcVesselDistMat.m`](#culcvesseldistmatm), which might involve computations related to vessel distances and non-vessel surfaces, and it's vital to understand its structure and contents for effective utilization in [`OptimLocate`](#optimlocatem).
-- To calculate the area of the Voronoi regions for each injection site, we used `VoronoiLimit` function[2](#reference) (Jakob Sievers, 2022) obtained from MATLAB Central File Exchange.
+- To calculate the area of the Voronoi regions for each injection site, we used `VoronoiLimit` function (Jakob Sievers, 2022) obtained from MATLAB Central File Exchange.
 
 **Example Usage**
 ```
