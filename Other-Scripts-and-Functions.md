@@ -24,7 +24,7 @@ Boundary = [[0.4,2.9];[2.5,3.5];[2.5,-0.6];[1.3,-2.3];[0.3,-2.4];[1.5,4.0]]; % S
 > A = 11.66
 ```
 2. Area per Injection Site:
-   - The area per injection site B is calculated based on a user-defined distance x (in mm). A hexagonal arrangement is employed to achieve a planar closest-packing configuration, which ensures that the injection sites are uniformly distributed across the area while maintaining the specified distance between them. The hexagonal (or honeycomb) pattern is widely recognized as the most efficient packing arrangement in two-dimensional space, providing the highest density and uniformity of points, which is crucial for achieving optimal and uniform injection site placement.
+   - The area per injection site B is calculated according to a user-defined distance x (in mm). A hexagonal arrangement is employed to achieve a planar closest-packing configuration, which ensures that the injection sites are uniformly distributed across the area while maintaining the specified distance between them. The hexagonal (or honeycomb) pattern is widely recognized as the most efficient packing arrangement in two-dimensional space, providing the highest density and uniformity of points, which is crucial for achieving optimal and uniform injection site placement.
 
 $`B=\frac{\sqrt3\times x^2}{2}\ \cdots\ (17)`$
 ```
@@ -33,7 +33,7 @@ B = sqrt(3)*x^2/2;
 > B = 0.1386
 ```
 3. Initial Number of Injection Sites $`\left(N_0\right)`$:
-   - $N_0$ is determined by $N_e$, which is rounded value of the total area A divided by the area per site B to nearest integer, and adding 10.
+   - $N_0$ is determined by $N_e$, which is the value of the total area A divided by the area per site B rounded to the nearest integer, to which is added a value of 10.
 ```
 Ne = round(A/B);
 > Ne = 84
@@ -43,15 +43,15 @@ N0 = Ne+10;
 
 4. Iterative Refinement:
    - Loop until conditions are satisfied:
-     - Relaxation Phase: Pixels in the region at least a safety margin distance away from vessels are gathered into N clusters using kmeans++ algorithm. Then, the nearest coordinates from each centroid of the cluster will be the injection sites.
-     - Reduction Phase: Determine the responsible region for each injection site $S_i$ by considering the pixels closest to it. The boundary of the responsible region is called Voronoi boundary. The areas of each Voronoi region are calculated, and then the mean value of them is obtained. If the mean is less than the expected value B, reduce the smallest two and add one new injection site, then return to the Relaxation Phase.
+     - Relaxation Phase: Pixels in the region with at least a safety margin distance away from vessels are gathered into N clusters using a kmeans++ algorithm. Then, the nearest coordinates from each centroid of the cluster will be the injection sites.
+     - Reduction Phase: Determine the responsible region for each injection site $S_i$ by considering the pixels closest to it. The boundary of the responsible region is called the Voronoi boundary. The areas of each Voronoi region are calculated, and then the mean value of them is obtained. If the mean is less than the expected value B, reduce the smallest two and add one new injection site, then return to the Relaxation Phase.
 
 5. Final Placement:
    - The loop results in the final positioning of the injection sites.
 
 **Additional Notes**
-- The `results` parameter is obtained from [`CulcVesselDistMat.m`](#culcvesseldistmatm), which might involve computations related to vessel distances and non-vessel surfaces, and it's vital to understand its structure and contents for effective utilization in [`OptimLocate`](#optimlocatem).
-- To calculate the area of the Voronoi regions for each injection site, we used `VoronoiLimit` function (Jakob Sievers, 2022) obtained from MATLAB Central File Exchange.
+- The `results` parameter is obtained from [`CulcVesselDistMat.m`](#culcvesseldistmatm), which might involve computations related to vessel distances and non-vessel surfaces, and it is vital to understand its structure and contents for effective utilization in [`OptimLocate`](#optimlocatem).
+- To calculate the area of the Voronoi regions for each injection site, we used the `VoronoiLimit` function (Jakob Sievers, 2022) obtained from MATLAB Central File Exchange.
 
 **Example Usage**
 ```
@@ -81,10 +81,10 @@ function C887 = DeviceInit(connection, comPort, baudRate, ip, port)
 
 1. **Parameter Handling**:
    - Accepts user inputs for connection type and settings and assigns default values if parameters are not provided.
-   - Ensures a valid connection type is specified (RS232 or TCPIP) and sets related boolean flags.
+   - Ensures a valid connection type is specified (RS232 or TCPIP) and sets related Boolean flags.
 
 2. **Loading the PI_MATLAB_Driver_GCS2**:
-   - Checks the system type and verifies if the PI MATLAB Driver GCS2 is available.
+   - Checks the system type and verifies whether the PI MATLAB Driver GCS2 is available.
    - Adds the path of the driver to the MATLAB path or prompts the user to install it if not found.
 
 3. **Connecting to the C887**:
@@ -232,14 +232,14 @@ Just execute this section to maneuver the pipette in a grid pattern and perform 
 **Output**
 
 - **Camera Parameters:**
-  - Estimated camera parameters, which include the mapping between image points and world points, intrinsic camera parameters, and lens distortion parameters, saved in a MATLAB `.mat` file.
+  - Estimated camera parameters, which include the mapping between image points and world points, intrinsic camera parameters, and lens distortion parameters, are saved in a MATLAB `.mat` file.
   - Visualization of the reprojection errors and extrinsic parameters of the camera for validation and analysis.
 
 **Detailed Explanation**
 
 1. **Device and Camera Setup:**
 	The robotic device is initialized and set to a predefined position using `DeviceInit()` and `DeviceWrapper`. Simultaneously, two cameras are initialized and set to capture images continuously. 
-	You need to manually observe and adjust the camera views to ensure the pipette tip is visible and focused on the captured images.
+	You need to manually observe and adjust the camera views to ensure the pipette tip is visible and focused in the captured images.
 
 
 2. **Grid Pattern Movement for Calibration:**
@@ -247,8 +247,8 @@ Just execute this section to maneuver the pipette in a grid pattern and perform 
 
 3. **Camera Parameter Estimation:**
 	A correspondence between the real-world points (robot coordinates) and image points (captured pipette tip positions) is established. Intrinsic parameters of the camera are saved as mat file.
-	Intrinsic Parameters: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the “estimateCameraParameters” function in Matlab's Computer Vision Toolbox.
-	The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. 
+	Intrinsic Parameters: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions recorded in the camera images. This is performed using the “estimateCameraParameters” function in Matlab's Computer Vision Toolbox.
+	The internal parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and are basically invariant in daily use. 
 
 
 # CulcVesselDistMat.m
