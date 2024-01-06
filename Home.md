@@ -7,7 +7,7 @@ The ARViS is designed to perform multiple injections onto the cortex of mice and
 # Feature Highlights
 - ~50 μm accuracy
 - \>100 sequential injections
-- 20 sec traveling time per site
+- 20 s traveling time per site
 - Flexible setting of injection regions
 - Automated planning of the layout for injections across 100 sites
 
@@ -20,7 +20,7 @@ The ARViS platform consists of
 We've provided an overview below to help you navigate each part of the platform, along with essential links to get you started:
 
 ## 1. Getting familiar with the automated injection device
-- Visit the [Part List](https://github.com/nomurshin/ARViS_prepublication/wiki/Part-List) page to understand what the ARViS is built from. It requires some custom components. This repository provides everything you need to replicate these custom components including CAD data.
+- Visit the [Part List](https://github.com/nomurshin/ARViS_prepublication/wiki/Part-List) page to understand what the ARViS is built from. It requires some custom components. This repository provides everything you need to replicate these custom components, including CAD data.
 - Visit the [Assembly Guide](https://github.com/nomurshin/ARViS_prepublication/wiki/Assembly-Guide) to understand how to assemble an automated injection device.
 
 ## 2. Getting familiar with the ARViS scripts
