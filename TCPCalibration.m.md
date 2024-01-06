@@ -59,7 +59,7 @@ Device = DeviceWrapper(C887);
 
 Ensuring pinpoint accuracy in robotic systems, especially those deploying pipette-like tools, relies profoundly on accurate calibration of the Tool Center Point (TCP). A precise alignment between the pipette tip and a specific pivot point becomes imperative, forming the core of the TCP calibration challenge. This meticulous alignment becomes particularly crucial when performing interventions that demand precision at the micron level, where the smallest misalignment can result in notable effects.
 
-This documentation seeks to shed light on the theoretical frameworks that govern the TCP calibration problem, unraveling the intricacies and challenges inherent in traditional approaches and their limitations. Subsequently, we introduce the TCPCalibration.m script, presenting it as a solution designed to automate and refine the calibration process, thus mitigating the highlighted challenges.
+This documentation seeks to shed light on the theoretical frameworks that govern the TCP calibration problem, unraveling the intricacies and challenges inherent in traditional approaches, and their limitations. Subsequently, we introduce the TCPCalibration.m script, presenting it as a solution designed to automate and refine the calibration process, thus mitigating the highlighted challenges.
 
 ## Background
 
@@ -67,7 +67,7 @@ This documentation seeks to shed light on the theoretical frameworks that govern
 
 Traditionally, TCP calibration relied heavily on manual methods. This approach involved positioning the pipette tip at various angles to align with a designated mark, a process usually validated through visual inspection. While straightforward, this method is labor-intensive and often lacks the desired precision, especially for tasks requiring micron-level accuracy. 
 
-The challenges of manual alignment and the intricacies of visual inspection have underscored the need for more advanced methodologies. This is particularly evident when working with delicate, hand-made tools like the crystal pipette, which demands exceptional precision in alignment and calibration. Recognizing these challenges, researchers like Zhang et al.[1](#Reference) have ventured into developing innovative solutions, such as the binocular vision-based method.
+The challenges of manual alignment and the intricacies of visual inspection have underscored the need for more advanced methodologies. This is particularly evident when working with delicate hand-made tools like the crystal pipette, which demands exceptional precision in alignment and calibration. Recognizing these challenges, researchers like Zhang et al.[1](#Reference) have ventured into developing innovative solutions, such as the binocular vision-based method.
 
 ### Binocular Vision-Based Approach for TCP Calibration
 
@@ -76,14 +76,14 @@ Zhang et al.[1](#Reference) introduced a binocular vision-based approach to tack
 - [Camera Calibration](#camera-calibration)
 - [Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System](#transformation-of-the-3d-pipette-tip-coordinate-to-the-effector-coordinate-system)
 
-Additionally, given that our system requires significantly higher accuracy compared to their experimental setup, we had to address certain mechanical errors not covered in their research. These are elaborated upon in the [Compensation of Errors in TCP Calibration](#compensation-of-errors-in-tcp-calibration) section.
+Additionally, given that our system requires significantly higher accuracy compared with their experimental setup, we had to address certain mechanical errors not covered in their research. These are elaborated upon in the [Compensation of Errors in TCP Calibration](#compensation-of-errors-in-tcp-calibration) section.
 
 
-## Inference of 3D Coordinate of the Pipette Tip with the Binocular System
+## Inference of 3D Coordinates of the Pipette Tip with the Binocular System
 
 ### Objective
 We introduce several coordinate systems:
-- The camera coordinate system {C}, where the 3D coordinate of the pipette tip is given by:
+- The camera coordinate system {C}, where the 3D coordinates of the pipette tip are given by:
 
 $`\mathbf{P}_{{Pipette}}^C = \begin{bmatrix} X & Y & Z & 1 \end{bmatrix}^T\cdots (1)`$
 
@@ -95,7 +95,7 @@ and
 
 $`\mathbf{P}_{{Pipette}}^R = \begin{bmatrix} x^R & y^R & 1 \end{bmatrix}^T.\cdots (3)`$
 
-Our objective is to estimate the camera matrices $`C^L`$ and $`C^R`$ that project the 3D coordinate of the pipette tip into the 2D coordinates of the pipette tip captured by Camera L and Camera R
+Our objective is to estimate the camera matrices $`C^L`$ and $`C^R`$ that project the 3D coordinate of the pipette tip into the 2D coordinates of the pipette tip captured by Camera L and Camera R.
 
 ![アセット 6](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/8c433621-d600-470c-9b91-1a6a3459208b)
 
@@ -112,17 +112,17 @@ $`a_x = m_x f \cdots (6)`$
 
 $`a_y = m_y f \cdots (7)`$
 
-Here, $`a_x`$, $`a_y`$ represent the scales in the x and y directions (pixel/mm), $`f`$ represents the focal length of the camera (mm), and $`(c_x, c_y)`$ represent the optical center in the images (pixel). Those parameters are called intrinsic parameters of the camera. R is a $`(3 \times 3)`$ rotation matrix from the frame {C} to Camera R, and t is a $`(3 \times 1)`$ translation vector from the frame {C} to Camera R. These rotation and translation are called extrinsic parameters of the camera. w is a scaling coefficient.
+Here, $`a_x`$ and $`a_y`$ represent the scales in the x and y directions (pixel/mm), $`f`$ represents the focal length of the camera (mm), and $`(c_x, c_y)`$ represent the optical center in the images (pixel). Those parameters are called intrinsic parameters of the camera. **R** is a $`(3 \times 3)`$ rotation matrix relative to frame {C}, and **t** is a $`(3 \times 1)`$ translation vector from the Camera R to frame {C}. These rotations and translations are called extrinsic parameters of the camera. w is a scaling coefficient.
 
-Note that Camera L doesn’t need translation neither rotation to project to the origin of frame {C} since it is the coordinate of Camera L itself, so extrinsic parameters are expressed as [I|0], where I is an identity matrix.
+Note that Camera L does not need translation nor rotation to project to the origin of frame {C} since it is the coordinate of Camera L itself; therefore extrinsic parameters of Camera L are expressed as [**I**|**0**], where **I** is an identity matrix.
 
 ## Camera Calibration
-Camera calibration involves estimating both intrinsic parameters (unique to each camera and generally invariant) and extrinsic parameters (estimated every time the pipette is replaced due to potential changes in position and angles to focus on the pipette tip).
+Camera calibration involves estimating both intrinsic parameters (unique to each camera and generally invariant) and extrinsic parameters (estimated every time the pipette is replaced due to potential changes in position and angles required to focus on the pipette tip).
 
-- **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions on the camera images. This is performed using the `estimateCameraParameters` function in Matlab's Computer Vision Toolbox.
+- **Intrinsic Parameters**: These are calculated by correlating grid coordinates, obtained by moving the pipette tip at 0.2 mm intervals using the robot, with the pipette tip positions recorded on the camera images. This is performed using the `estimateCameraParameters` function in Matlab's Computer Vision Toolbox.
 The intrinsic parameters of the camera are estimated at the time of first use and reused thereafter, since they are unique to each camera and basically invariant in daily use. Execute `CameraInit.m` script to calibrate the intrinsic parameters.
 
-- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel-coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{Pipette(i)}^{L}`$ and the other from Camera R $`\mathbf{P}_{Pipette(i)}^{R}`$. Based on these pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
+- **Extrinsic Parameters**: The pipette tip is moved randomly, and two pixel coordinates of the pipette tip are obtained for the i-th movement: one viewed from Camera L $`\mathbf{P}_{Pipette(i)}^{L}`$ and the other from Camera R $`\mathbf{P}_{Pipette(i)}^{R}`$. Based on this pair of coordinates, the essential matrix E is estimated using the `estimateEssentialMatrix` function, satisfying the constraint:
 $`\begin{pmatrix}
 \mathbf{P}_{Pipette(i)}^{L}\\
 1
@@ -135,7 +135,7 @@ $`\begin{pmatrix}
 Next, the `relativeCameraPose` function calculates the relative rotation and translation from Camera L to Camera R from the essential matrix.
 
 
-## Transformation of the 3D Pipette Tip Coordinate to the Effector Coordinate System
+## Transformation of the 3D Pipette Tip Coordinates to the Effector Coordinate System
 
 After determining the 3D coordinates of the pipette tip in the camera system coordinates {C}, the transformation vector from the pipette tip to the effector coordinate (the stage of the hexapod) is calculated. 
 Here, we sum up the existing coordinate systems and introduce some additional ones to formulate the calculation.
@@ -143,8 +143,8 @@ Here, we sum up the existing coordinate systems and introduce some additional on
 - {B}: Absolute coordinate system of the robot (Base coordinate system).
 - {E}: Relative coordinate system to the stage of the hexapod, centered at the pivot point (the effector of the robot). 
 - {C}: Camera coordinate system estimated by the binocular system.
-- {L}: Pixel coordinate system captured by the camera L.
-- {R}: Pixel coordinate system captured by the camera R.
+- {L}: Pixel coordinate system captured by Camera L.
+- {R}: Pixel coordinate system captured by Camera R.
 
 ![アセット 7](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/7147554e-002a-48a2-a5fd-530b8a2475d7)
 
@@ -161,25 +161,25 @@ $`\mathbf{P}_{Pipette}^B`$ is expressed in two different ways. The first one is,
 
 $`\mathbf{P}_{Pipette}^B = \mathbf{R}_{E(i)}^B \cdot \mathbf{P}_{Pipette}^E + \mathbf{t}_{E(i)}^B \quad(i = 0,1,2,\dots,n) \cdots (9)`$
 
-where $`\mathbf{P}_{Pipette}^B`$ and $`\mathbf{P}_{Pipette}^E`$ are $`3\times1`$ vectors in this section, and $`\mathbf{t}_{E(i)}^B`$ and $`\mathbf{R}_{E(i)}^B`$ are the translation and rotation of the effector in the frame {B} after _i_-th movement.
+where $`\mathbf{P}_{Pipette}^B`$ and $`\mathbf{P}_{Pipette}^E`$ are $`3\times1`$ vectors in this section, and $`\mathbf{t}_{E(i)}^B`$ and $`\mathbf{R}_{E(i)}^B`$ are the translation and rotation of the effector in the frame {B} after the _i_-th movement.
 
 ![アセット 8](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/e4562e3b-71e3-4b1c-8ae0-e082eb55fbc8)
 ![アセット 10](https://github.com/nomurshin/ARViS_prepublication/assets/84898097/3e8ca092-f512-4027-9372-317690752cf1)
 
- $`\mathbf{P}_{Pipette}^E`$ is the only unknown variable to calculate $`\mathbf{P}_{Pipette}^B`$ in equation (9), so we aimed to calculate $`\mathbf{P}_{Pipette}^E`$ below. The latter expression using the camera system coordinate {C} is,
+ $`\mathbf{P}_{Pipette}^E`$ is the only unknown variable to calculate $`\mathbf{P}_{Pipette}^B`$ in equation (9), so we  calculate $`\mathbf{P}_{Pipette}^E`$ as below. The latter expression using the camera system coordinate {C} is,
 
 $`\mathbf{P}_{Pipette}^B = \mathbf{R}_C^B \cdot \mathbf{P}_{Pipette(i)}^C + \mathbf{t}_C^B \quad(i = 0,1,2,\dots,n) \cdots (10)`$
 
-where $`\mathbf{R}_C^B`$ and $`\mathbf{t}_C^B`$ are the rotation and translation of the camera system in the frame {B} respectively, which are unknown here. $`\mathbf{P}_{Pipette(i)}^C`$ is the position of the pipette tip in frame {C} after _i_-th movement. By solving Equations (9) and (10) simultaneously, the following equation is obtained:
+where $`\mathbf{R}_C^B`$ and $`\mathbf{t}_C^B`$ are the rotation and translation of the camera system in the frame {B} respectively, which are unknown here. $`\mathbf{P}_{Pipette(i)}^C`$ is the position of the pipette tip in frame {C} after the _i_-th movement. By solving Equations (9) and (10) simultaneously, the following equation is obtained:
 
 $`\mathbf{R}_C^B \cdot \mathbf{P}_\text{Pipette(i)}^C + \mathbf{t}_{C}^B = \mathbf{R}_{E(i)}^B \cdot \mathbf{P}_{Pipette}^E + \mathbf{t}_{E(i)}^B \quad(i = 0,1,2,\dots,n). \cdots (11)`$
 
-It is impossible to obtain $`\mathbf{P}_{Pipette}^E`$ directly, but by subtracting equation (11) when $`i=0`$ from the equation (11) after _i_-th movement while keeping a fixed rotation of the end effector, equation (12) can be obtained, since $`\mathbf{R}_E^B`$: the rotation of the effector in frame {B}, $`\mathbf{R}_C^B`$, $`\mathbf{t}_C^B`$, and $`\mathbf{P}_{Pipette}^E`$ are constant.
+It is impossible to obtain $`\mathbf{P}_{Pipette}^E`$ directly, but by subtracting equation (11) when $`i=0`$ from equation (11) after the _i_-th movement while keeping a fixed rotation of the end effector, equation (12) can be obtained, since $`\mathbf{R}_E^B`$: the rotation of the effector in frame {B}, $`\mathbf{R}_C^B`$, $`\mathbf{t}_C^B`$, and $`\mathbf{P}_{Pipette}^E`$ are constant.
 
 $`\mathbf{R}_C^B \cdot (\mathbf{P}_\text{Pipette(i)}^C - \mathbf{P}_\text{Pipette(0)}^C) = \mathbf{t}_{E(i)}^B - \mathbf{t}_{E(0)}^B \quad(i = 0,1,2,\dots,n) \cdots (12) `$
 
 Here, we can obtain $`\mathbf{R}_C^B`$ using singular value decomposition (SVD).
-Next, by subtracting equation (11) when $`i=0`$ from the equation (11) after _i_-th movement with rotation, a following equation is obtained and $`\mathbf{P}_{Pipette}^E`$ can be calculated using SVD.
+Next, by subtracting equation (11) when $`i=0`$ from equation (11) after the _i_-th movement with rotation, the following equation is obtained and $`\mathbf{P}_{Pipette}^E`$ can be calculated using SVD.
 
 $`(\mathbf{R}_{E(i)}^B - \mathbf{R}_{E(0)}^B) \cdot \mathbf{P}_{Pipette}^E = \mathbf{R}_C^B \cdot (\mathbf{P}_{Pipette(i)}^C - \mathbf{P}_{Pipette(0)}^C) - (\mathbf{t}_{E(i)}^B - \mathbf{t}_{E(0)}^B) \quad(i = 0,1,2,\dots,n). \cdots (13)`$
 
@@ -212,13 +212,13 @@ e^2 & \text{if } e^2 < T^2 \\
 T^2 & \text{if } e^2 \geq T^2 
 \end{cases} \cdots (16)`$
 
-with a threshold ($`T=0.015`$) is evaluated.
+which is evaluated with a threshold ($`T=0.015`$).
   
 - Step 5: **Iteration and Adoption** Steps 1 to 4 are repeated, adopting($`\hat{\mathbf{R}_C^B}`$) that minimizes the cost function (14).
 
 ### Compensation of Error with Rotation
 
-Addressing the deformation of the device due to its weight is pivotal, especially when we are using commercially available robots. The dislocation, invariant within the possible range of the position while injecting, led to the expression of the stage translation as:
+Addressing the deformation of the device due to its weight is pivotal, especially when using commercially available robots. The dislocation, invariant within the possible range of the position while injecting, led to the expression of the stage translation as:
 
 $`\mathbf{t}_{E(i)}^B = \mathbf{t}_{E(i)}^B + \Delta \mathbf{t}(\mathbf{R}_{E(i)}^B), \cdots (17)`$
 
@@ -226,11 +226,11 @@ where
 
 $`\Delta\mathbf{t}(\mathbf{I})=\begin{pmatrix}0 & 0 & 0\end{pmatrix}^T \cdots (18)`$
 
-Considering these effects, equation (13) becomes unsolvable due to the additional unknown terms, $`\Delta\mathbf{t}(\mathbf{R}_{E(i)}^B)`$ and $`\Delta\mathbf{t}(\mathbf{R}_{E(0)}^B)`$. Multiple estimations were conducted using 10 different effector positions to understand the likely distribution of $`\hat{\mathbf{P}}_{Pipette}^B`$, which we found to vary within a cube with each side measuring about 0.8 mm. 
+Considering these effects, equation (13) becomes unsolvable due to the additional unknown terms $`\Delta\mathbf{t}(\mathbf{R}_{E(i)}^B)`$ and $`\Delta\mathbf{t}(\mathbf{R}_{E(0)}^B)`$. Multiple estimations were conducted using 10 different effector positions to understand the likely distribution of $`\hat{\mathbf{P}}_{Pipette}^B`$, which we found to vary within a cube with each side measuring about 0.8 mm. 
 
-A detailed, iterative grid searching and measurement procedure was employed to precisely align the pipette tip with the pivot point and minimize the shift during rotation, which involved creating a grid of points within a cube, moving the effector, rotating the stage, measuring pipette dislocation, calculating squared error, and iteratively narrowing down the search grid. This procedure was conducted over four cycles, narrowing down the possible volume to a cube measuring 0.16 mm on each side.
+A detailed iterative grid searching and measurement procedure was employed to precisely align the pipette tip with the pivot point and minimize the shift during rotation, which involved creating a grid of points within a cube, moving the effector, rotating the stage, measuring pipette dislocation, calculating squared error, and iteratively narrowing down the search grid. This procedure was conducted over four cycles, narrowing down the possible volume to a cube measuring 0.16 mm on each side.
 
-Further efforts to reduce error included measuring $`\Delta\mathbf{t}(\mathbf{R}_E^B)=\left(t_x,t_y,t_z\right)^T`$ using a grid-based approach for both the V and W-axes and calculating regression models to estimate $`\Delta \mathbf{t}(\mathbf{R}_{E(i)}^B)`$ from V and W angles, which minimized the maximum error of the pipette tip due to the rotation to less than 30μm.
+Further efforts to reduce error included measuring $`\Delta\mathbf{t}(\mathbf{R}_E^B)=\left(t_x,t_y,t_z\right)^T`$ using a grid-based approach for both the V and W-axes and calculating regression models to estimate $`\Delta \mathbf{t}(\mathbf{R}_{E(i)}^B)`$ from V and W angles, which minimized the maximum error of the pipette tip due to the rotation to less than 30 μm.
 
 ### Reference
 [1] Zhang, L., Li, C., Fan, Y., Zhang, X. & Zhao, J. Physician-Friendly Tool Center Point Calibration Method for Robot-Assisted Puncture Surgery. _Sensors_ **21**, 366 (2021).
