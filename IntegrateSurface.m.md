@@ -3,7 +3,7 @@
 # Usage
 Just run this script!
 > [!IMPORTANT]
-> Before running this script, ensure you've executed Autostitch.exe and stitch all images located in  `images/{date of execution}/masks` directory. By default, this script expects the stitched result to be named `pano.jpg`.
+> Before running this script, ensure you've executed Autostitch.exe and the stitch image of all images is located in  `images/{date of execution}/masks` directory. By default, this script expects the stitched result to be named `pano.jpg`.
 
 # Input
 
@@ -29,7 +29,7 @@ PointsOnImage = S2F(Points3D)
 # Detailed Explanation
 
 ## Import Results from SA-UNet
-   - The script begins by importing the results from the SA-UNet, which contain segmented vascular patterns vital for subsequent steps.
+   - The script begins by importing the results from the SA-UNet, with these containing segmented vascular patterns vital for subsequent steps.
 
 ## Mapping Post-Stitch Vascular Image to 3D Stereoscopic Data
    For the "image acquisition points" (refer to [ScanSurface.m](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m#4-capture-vascular-patterns-on-the-brain-surface) for more details)  taken when photographing the brain's surface with a camera, there are two distinct representations: in 3D data form and on the stitched image. The objective is to establish a conversion between these two representations.
