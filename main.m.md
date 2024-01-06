@@ -1,8 +1,8 @@
-`main.m` script provides a systematic procedure to facilitate automated injections using a robotic device. The script encompasses several vital steps: initializing the device, managing data I/O, planning the injection procedure (including site selection, placement, and order determination), and controlling the injector. Safety, optimization, and manual intervention (if needed) are incorporated within the steps to ensure precise and reliable injections.
+The `main.m` script provides a systematic procedure to facilitate automated injections using a robotic device. The script encompasses several vital steps: initializing the device, managing data I/O, planning the injection procedure (including site selection, placement, and order determination), and controlling the injector. Safety, optimization, and manual intervention (if needed) are incorporated within the steps to ensure precise and reliable injections.
 
 # Usage
 
-The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially on MATLAB. If you're uncertain about executing sections in MATLAB, please refer to the [official documentation](https://jp.mathworks.com/help/matlab/matlab_prog/create-and-run-sections.html?lang=en).
+The execution procedure for each step is described in this script. Just follow these comments to execute each section of the script sequentially in MATLAB. If you're uncertain about executing sections in MATLAB, please refer to the [official documentation](https://jp.mathworks.com/help/matlab/matlab_prog/create-and-run-sections.html?lang=en).
 
 ## Section 1: Device Initialization and Data I/O Process
 ```
@@ -14,10 +14,10 @@ Device = DeviceWrapper(C887);
 - Just execute this section to connect to and initialize the robotic device.
 - Subsequently, necessary parameters and data are imported, and directories for saving results are established.
 > [!NOTE]
-> **Please be sure to turn on the device before executing this section**. When the connection to the device is not established for some reason, it raises error message: `Connection to the device is not established.`
+> **Please be sure to turn on the device before executing this section**. When the connection to the device is not established for some reason, it raises the error message: `Connection to the device is not established.`
 
 ## Section 2: Execution of Other Scripts
-- Follow the comments on the script and run other scripts sequentially (e.g., [`TCPCalibration.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m), [`ScanSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m), and [`IntegrateSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/IntegrateSurface.m)).
+- Follow the comments in the script and run other scripts sequentially (e.g., [`TCPCalibration.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/TCPCalibration.m), [`ScanSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/ScanSurface.m), and [`IntegrateSurface.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/IntegrateSurface.m)).
 > [!IMPORTANT]
 > All the scripts above should be executed in the same workspace as `main.m`.
 
@@ -31,7 +31,7 @@ This section is separated into three parts:
 % The normal surface vectors are computed to insert the needle vertically to the surface.
 % This orientation preserves the main vessels, as they are oriented perpendicular to the surface.
 
-%%%%%%%%% Parameters for injection plannning %%%%%%%%%%%%%%
+%%%%%%%%% Parameters for injection planning %%%%%%%%%%%%%%
 
 targetlen = 0.4; % Distance between injection sites(mm)
 distlimit = 0.065; % Safe margin from the vessels(mm)
@@ -104,7 +104,7 @@ startId = 1;
 > When you want to use another device than the Hexapod, please edit ‘DeviceInit.m’ and ‘DeviceWrapper.m’.
 
 ## 2. Data I/O Process
-- Manages data importing and establishes directories for saving results.
+- Manages data importation and establishes directories for saving results.
 - It generates several directories including:
   - `images/{Date of execution}/u_net` for saving the input images of SA-UNet.
   - `images/{Date of execution}/masks` for saving the output result of SA-UNet.
@@ -119,13 +119,13 @@ startId = 1;
 ## 4. Injector Control
 To enhance your understanding of our protocol, we've provided a detailed step-by-step guide to the injection process.
 
-1. Wait at 3 mm above the brain surface just below the Bregma (we refer to it as Bregma point). Current coordinate system is called BREGMA system, where the origin is at the Bregma point and the axes direction is the same as base frame. 
-2. Move to 0.2 mm above the pipette insertion point (speed: 20 mm/sec) 
+1. Wait at 3 mm above the brain surface just below the Bregma (we refer to it as the Bregma point). The current coordinate system is called the BREGMA system, where the origin is at the Bregma point and the direction of the axes is the same as the base frame. 
+2. Move to 0.2 mm above the pipette insertion point (speed: 20 mm/s) 
 3. Optional: Determine if the pipette tip is at a blood vessel 
 
 * A) If half of the 8x8 pixels around the pipette tip are determined to be blood vessel, initiate evasion action. 
 
-* B) Conduct similar determination in three directions (excluding the negative Y-axis direction overlapping with the pipette image) and move to 1 mm above that point. 
+* B) Conduct a similar determination in three directions (excluding the negative Y-axis direction overlapping with the pipette image) and move to 1 mm above that point. 
 
 * C) Move to 0.2 mm above the pipette insertion point and repeat the loop from A) until the insertion becomes possible. 
 
@@ -133,15 +133,15 @@ To enhance your understanding of our protocol, we've provided a detailed step-by
 
 * E) After three repetitions, stop and request manual movement from the User. 
 
-4. Change speed to 5 mm/sec, angles and move to the surface of the brain. After that, set a new coordinate system INJ. This aligns the perpendicular line to the brain surface with the X-axis of the device, and X-axis movement commands correspond directly to depth specifications. 
+4. Change speed of the pipette movement to 5 mm/s, its angles perpendicular to the surface, and move to the surface of the brain. After that, set a new coordinate system INJ. This aligns the perpendicular line to the brain surface with the X-axis of the device, and X-axis movement commands correspond directly to depth specifications. 
 5. Injection
 
-* A) Mouse: From 0.3 mm above the insertion point, temporarily insert to a depth of 0.6-0.8 mm at a speed of 6 mm/sec to puncture the dura mater. Then, move to the target position at a speed of 0.1 mm/sec and remain stationary for a time specified in the parameters (15-30 sec; for backflow prevention). Perform the injection.
+* A) Mouse: From 0.3 mm above the insertion point, temporarily insert to a depth of 0.6-0.8 mm at a speed of 6 mm/s to puncture the dura mater. Then, move to the target position at a speed of 0.1 mm/s and remain stationary for a time specified in the parameters (15-30 s; for backflow prevention). Perform the injection.
 
-* B) Marmoset: Move to the target position at a speed of 0.1 mm. Remain stationary for a time specified in the parameters (5-10 sec), then perform the injection. 
+* B) Marmoset: Move to the target position at a speed of 0.1 mm/s. Remain stationary for a time specified in the parameters (5-10 s), then perform the injection. 
 
-6. Move to 0.2 mm above the insertion point (speed: 0.1 mm/sec) 
-7. Move to 1 mm above the insertion point (speed: 20 mm/sec) 
+6. Move to 0.2 mm above the insertion point (speed: 0.1 mm/s) 
+7. Move to 1 mm above the insertion point (speed: 20 mm/s) 
 8. Change the coordinate system from INJ to BREGMA.
 9. Move to 4 mm above the insertion point and reset the angle to the initial position. 
-10. Repeat step 2 – 10 until all injections are completed or the process is canceled by the user.
+10. Repeat steps 2 - 10 until all injections are completed or the process is canceled by the user.
