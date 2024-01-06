@@ -1,6 +1,6 @@
-Here, we describe the step-by-step workflow of ARViS. For further details about each step, refer to links to each script.
+Here, we describe the step-by-step workflow of ARViS. For further details about each step, refer to the links to each script.
 
-1. **Open [`main.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m) script on MATLAB**  
+1. **Open [`main.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/main.m) script in MATLAB**  
    The execution procedure for each step is described in this script. Follow the comments to execute each section of the script sequentially on MATLAB.
    
 2. **Device initialization**  
@@ -9,7 +9,7 @@ Here, we describe the step-by-step workflow of ARViS. For further details about 
 3. **Pipette preparation**  
    Fill the glass pipette with mineral oil and attach it to the injector.
 
-4. **Calibration of cameras (Only for the first-time use)**  
+4. **Calibration of cameras (Only for first-time use)**  
    Execute [`CameraInit.m`](https://github.com/nomurshin/ARViS_prepublication/wiki/Other-Scripts-and-Functions#camerainitm) to measure the internal parameters of the naïve camera.
 
 5. **Tool center point calibration**  
