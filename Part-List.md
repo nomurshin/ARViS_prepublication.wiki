@@ -17,10 +17,7 @@
 1. - **Model**: Basler Ace acA4024-29uc USB 3.0 Color Camera
    - **Catalog Number**: acA4024-29uc
    - **Lens**: InfiniStix 0.5X, 94mm WD Video Lens
-2. - **Model**: Basler Ace acA1440-220uc USB 3.0 Color Camera
-   - **Catalog Number**: acA1440-220uc
-   - **Lens**: InfiniStix 1.0X, 94mm WD Video Lens
-3. - **Model**: Basler Ace acA1440-220um USB 3.0 Monochrome Camera
+2. - **Model**: Basler Ace acA1440-220um USB 3.0 Monochrome Camera
    - **Catalog Number**: acA1440-220um
    - **Lens**: 1X, 40mm WD CompactTL™ Telecentric Lens
 
