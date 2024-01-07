@@ -22,16 +22,12 @@ This Wiki outlines the steps necessary for assembling ARViS. The project's CAD d
 - Referencing the CAD model, assemble the Injector Assembly ("ARViS Injector").
 - Attach the high-resolution color camera for brain surface imaging (acA4024-29uc) in combination with a wide-field macro lens (InfiniStix 0.5X, 94 mm WD Video Lens).
 
-## Step 5: Assemble Needle Cam Assembly
-- Referencing the CAD model, assemble the Needle Cam Assembly ("ARViS Needle cam").
-- Attach the color camera for needle tip imaging (scA1440-220uc) in combination with a macro lens (InfiniStix 1.0X, 94 mm WD Video Lens).
-
-## Step 6: Adjust Camera Position
-- Install a glass needle similar to the one used for injection in the Nanoject. Using the linear stage (MTS50/M) holding the Nanoject, adjust so that the tip of the glass needle is at the same height as the field of view of the Needle Cam. Fine-tune so that the Needle Cam focuses on the tip of the glass needle.
+## Step 5: Adjust Camera Position
+- Install a glass needle similar to the one used for injection in the Nanoject. Using the linear stage (MTS50/M) holding the Nanoject,　adjust the tip of the glass needle to the center of the hexapod (on the extension of the Z-axis) within the range of visual inspection.
 - Also fine-tune the position of the camera on the injector assembly side so that the focus is on the tip of the glass needle.
 - Adjust the height of the laser distance sensor so that the measurement point is approximately at the same height as the tip of the injection needle.
 
-## Step 7: Assemble Pivot Cam Assembly
+## Step 6: Assemble Pivot Cam Assembly
 - Referencing the CAD model, assemble the Pivot Cam Assembly ("ARViS Pivot cam").
 - Install two monochrome cameras (scA1440-220um) for pivot point identification in combination with macro lenses (1X, 40 mm WD CompactTL™ Telecentric Lens). Set up the focal planes of the two cameras so that they are nearly diagonal with the tip of the glass needle at the center.
 
