@@ -16,7 +16,7 @@ This Wiki outlines the steps necessary for assembling ARViS. The project's CAD d
 - Referencing the CAD model, assemble the Base Assembly ("ARViS Base").
 
 ## Step 3: Assemble Actuator Assembly
-- Referencing the CAD model, assemble the Actuator Assembly ("ARViS Actuator"). Pay attention to the orientation of the Hexapod; ensure that the X direction faces the gravitational direction. This brings the center of gravity of the hexapod closer to the center, enhancing accuracy.
+- Referencing the CAD model, assemble the Actuator Assembly ("ARViS Actuator"). Pay attention to the orientation of the Hexapod; ensure that the X direction faces the gravitational direction. This brings the center of mass of the hexapod closer to the center, enhancing accuracy.
 
 ## Step 4: Assemble Injector Assembly
 - Referencing the CAD model, assemble the Injector Assembly ("ARViS Injector").
