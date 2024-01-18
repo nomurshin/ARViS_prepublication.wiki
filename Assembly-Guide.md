@@ -10,7 +10,7 @@ This Wiki outlines the steps necessary for assembling ARViS. The project's CAD d
 # Assembly Instructions
 ![](https://github.com/nomurshin/ARViS_prepublication/blob/main/docs/img/ARViS%20full%20components.png)
 ## Step 1: Verify the CAD Model
-- Open Fusion360 and import the "ARVIS for publication v4.f3z" file. Review the CAD model to understand the structure of each component and assembly.
+- Open Fusion360 and import the "ARVIS for publication.f3z" file. Review the CAD model to understand the structure of each component and assembly.
 
 ## Step 2: Assemble Base Assembly
 - Referencing the CAD model, assemble the Base Assembly ("ARViS Base").
